@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Έκθεση «Αχιλλέας» — Δήμος Φαρσαλών 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    :root {
+      --ex-bg: #080b10;
+      --ex-accent: #c07a3e;
+      --ex-accent-light: #e0a05f;
+      --ex-ivory: #efe6d5;
+      --ex-text: #ece8de;
+      --ex-muted: #b3ac9f;
+      --ex-line: rgba(192, 122, 62, 0.22);
+    }
+    body { background: var(--ex-bg); color: var(--ex-text); overflow-x: hidden; }
+    .skip-link {
+      position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100;
+      transform: translateY(-180%); padding: 0.75rem 1rem;
+      border-radius: 10px; background: var(--ex-accent-light); color: #17120a;
+      font-weight: 700; transition: transform 0.3s cubic-bezier(0.22,0.61,0.36,1);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .ex-topbar {
+      width: min(1500px, 100%); margin: 0 auto;
+      padding: clamp(0.85rem, 2vh, 1.35rem) clamp(1.1rem, 4vw, 3.4rem) 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      position: relative; z-index: 2;
+    }
+    .ex-brand { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 44px; }
+    .ex-brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px;
+      border: 1px solid var(--ex-line); border-radius: 50%; color: var(--ex-accent-light);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(145deg, rgba(192, 122, 62, 0.15), rgba(192, 122, 62, 0.02)), rgba(9, 12, 20, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(7, 10, 17, 0.9), 0 0 24px rgba(192, 122, 62, 0.12);
+    }
+    .ex-brand-copy { display: flex; flex-direction: column; gap: 0.08rem; }
+    .ex-brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      font-weight: 700; letter-spacing: 0.20em; color: var(--ex-ivory); line-height: 1.15;
+    }
+    .ex-brand-sub {
+      color: #8f5a2b; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .ex-topnav a {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0.45rem 0.9rem;
+      border: 1px solid transparent; border-radius: 999px; color: var(--ex-muted);
+      font-size: clamp(0.68rem, 0.8vw, 0.78rem); font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.3s, border-color 0.3s, background 0.3s;
+      text-decoration: none;
+    }
+    .ex-topnav a:hover, .ex-topnav a:focus-visible {
+      color: var(--ex-accent-light); border-color: var(--ex-line); background: rgba(192, 122, 62, 0.06);
+    }
+    .ex-intro {
+      width: min(1500px, 100%); margin: 0 auto; padding: clamp(2rem, 6vh, 4rem) clamp(1.1rem, 4vw, 3.4rem);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(1rem, 3vh, 2rem);
+    }
+    .ex-intro .eyebrow {
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+      color: var(--ex-accent-light); font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+      font-weight: 600; letter-spacing: 0.30em; text-transform: uppercase;
+    }
+    .ex-intro .eyebrow-line {
+      display: inline-block; width: clamp(28px, 4vw, 58px); height: 1px;
+      background: linear-gradient(90deg, #8f5a2b, transparent);
+    }
+    .ex-intro h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500;
+      font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -0.02em;
+      color: var(--ex-ivory); text-wrap: balance; max-width: 860px;
+    }
+    .ex-intro p {
+      max-width: 640px; color: var(--ex-muted); font-size: clamp(0.88rem, 1vw, 1.05rem);
+      line-height: 1.62; font-weight: 300;
+    }
+    .ex-intro .chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--ex-line);
+      background: rgba(14, 19, 25, 0.6); color: var(--ex-muted);
+      font-size: clamp(0.64rem, 0.76vw, 0.76rem); font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+.ex-viewer {
+      width: min(1500px, 100%); margin: 0 auto;
+      padding: clamp(2rem, 6vh, 4rem) clamp(1.1rem, 4vw, 3.4rem);
+      display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2vh, 1.5rem);
+    }
+    .ex-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 300px;
+      background: #0b0f19; border: 1px solid var(--ex-line);
+      border-radius: clamp(14px, 1.4vw, 20px); overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.55); isolation: isolate;
+    }
+    .ex-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.9s cubic-bezier(0.22,0.61,0.36,1), filter 0.6s;
+    }
+    .ex-stage img.is-missing { display: none; }
+    .ex-stage .panel-fallback {
+      position: absolute; inset: 0; display: none; grid; place-items: center; text-align: center;
+      padding: 1.5rem; color: var(--ex-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 1.5vw, 1.4rem); letter-spacing: 0.06em;
+      background: linear-gradient(135deg, rgba(192, 122, 62, 0.26) 0%, rgba(28, 79, 107, 0.32) 52%, rgba(8, 11, 16, 0.94) 100%);
+    }
+    .ex-stage .panel-fallback::after {
+      content: 'εικόνα σε αναμονή'; display: block; margin-top: 0.75rem;
+      padding: 0.2rem 0.6rem; border: 1px solid rgba(239,230,213,0.22); border-radius: 999px;
+      background: rgba(8, 11, 16, 0.55); color: rgba(239,230,213,0.72);
+      font-family: 'Inter', system-ui, sans-serif; font-size: 0.56rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap;
+    }
+    .ex-stage img.is-missing ~ .panel-fallback { display: grid; }
+    .ex-nav {
+      position: absolute; left: 1rem; right: 1rem; top: 50%;
+      transform: translateY(-50%); display: flex; justify-content: space-between;
+      z-index: 4; pointer-events: none;
+    }
+    .ex-btn-nav {
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ex-line);
+      background: rgba(14, 19, 25, 0.72); color: var(--ex-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center; transition: all 0.3s;
+      pointer-events: auto;
+    }
+    .ex-btn-nav:hover, .ex-btn-nav:focus-visible {
+      background: var(--ex-accent); color: #17120a; border-color: var(--ex-accent-light); transform: scale(1.08);
+    }
+    .ex-btn-nav.is-disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+    .ex-counter {
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      z-index: 4; color: var(--ex-text); font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: rgba(14, 19, 25, 0.7); padding: 0.35rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--ex-line);
+    }
+.ex-grid-toggle {
+      display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+      color: var(--ex-accent-light); font-size: clamp(0.72rem, 0.85vw, 0.88rem);
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.3s;
+    }
+    .ex-grid-toggle:hover, .ex-grid-toggle:focus-visible { color: var(--ex-accent); }
+    .ex-grid-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .ex-grid {
+      margin-top: 1rem; display: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+    .ex-grid.is-open { display: grid; }
+    .ex-thumb {
+      aspect-ratio: 16 / 9; border: 1px solid var(--ex-line); border-radius: 10px;
+      overflow: hidden; background: #0b0f19; cursor: pointer; position: relative;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .ex-thumb:hover, .ex-thumb:focus-visible { border-color: var(--ex-accent-light); transform: translateY(-3px); }
+    .ex-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ex-thumb.is-missing img { display: none; }
+    .ex-thumb.is-missing::before {
+      content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center;
+      padding: 0.5rem; color: rgba(239,230,213,0.7); font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.62rem; font-weight: 600; text-align: center; letter-spacing: 0.06em;
+    }
+    .ex-thumb .thumb-num {
+      position: absolute; top: 0.4rem; left: 0.4rem; z-index: 2;
+      width: 20px; height: 20px; border-radius: 50%; background: rgba(6,9,15,0.7);
+      border: 1px solid var(--ex-accent-light); color: var(--ex-accent-light);
+      font-family: 'Inter', system-ui, sans-serif; font-size: 0.6rem; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .ex-fullscreen {
+      position: fixed; inset: 0; z-index: 50; background: #05070a;
+      display: none; place-items: center; padding: 2rem;
+    }
+    .ex-fullscreen.is-open { display: grid; }
+    .ex-fullscreen img { max-width: 92vw; max-height: 92vh; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+    .ex-close-fs {
+      position: absolute; top: 1.5rem; right: 1.5rem; z-index: 55;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ex-line);
+      background: rgba(14, 19, 25, 0.72); color: var(--ex-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .ex-actions {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.5rem;
+    }
+    .ex-btn {
+      padding: 0.6rem 1.2rem; border-radius: 999px; border: 1px solid var(--ex-line);
+      background: rgba(14, 19, 25, 0.6); color: var(--ex-accent-light);
+      font-size: clamp(0.7rem, 0.8vw, 0.8rem); font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: pointer; transition: all 0.3s; font-family: 'Inter', system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .ex-btn:hover, .ex-btn:focus-visible {
+      background: var(--ex-accent); color: #17120a; border-color: var(--ex-accent-light);
+    }
+    @media (max-width: 700px) {
+      .ex-btn-nav { width: 40px; height: 40px; font-size: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    /* ==== ΔΙΑΤΑΞΗ ΚΙΟΣΚ: η εικόνα χωράει πάντα στην οθόνη, χωρίς σκρολάρισμα ==== */
+    html, body { height: 100%; }
+    body {
+      overflow: hidden; display: flex; flex-direction: column;
+      min-height: 100dvh; height: 100dvh;
+    }
+    .ex-topbar { flex: 0 0 auto; }
+    main#content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; width: 100%; }
+    .ex-intro {
+      flex: 0 0 auto; padding-top: clamp(0.6rem, 1.6vh, 1.2rem); padding-bottom: 0;
+      gap: clamp(0.4rem, 1vh, 0.8rem);
+    }
+    .ex-intro h1 { font-size: clamp(1.5rem, 3vw, 2.4rem); }
+    .ex-intro p { font-size: clamp(0.78rem, 0.9vw, 0.95rem); line-height: 1.5; }
+    .ex-viewer {
+      flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+      padding-top: clamp(0.6rem, 1.5vh, 1rem);
+      padding-bottom: clamp(0.6rem, 1.5vh, 1rem);
+      gap: clamp(0.5rem, 1.2vh, 0.9rem);
+    }
+    .ex-stage { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+    .ex-stage img { object-fit: contain; }
+    .ex-grid-toggle { flex: 0 0 auto; align-self: center; }
+    .ex-grid.is-open { max-height: 45vh; overflow-y: auto; }
+    .ex-actions { flex: 0 0 auto; margin-top: 0; }
+    @media (max-height: 760px) {
+      .ex-intro .eyebrow, .ex-intro p { display: none; }
+      .ex-intro { padding-top: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+<a href="#content" class="skip-link">Πήγαινε στο περιεχόμενο</a>
+
+  <header class="ex-topbar">
+    <div class="ex-brand">
+      <div class="ex-brand-mark">A</div>
+      <div class="ex-brand-copy">
+        <div class="ex-brand-name">ΑΧΙΛΛΕΑΣ</div>
+        <div class="ex-brand-sub">Έκθεση • 20 Πίνακες</div>
+      </div>
+    </div>
+    <nav class="ex-topnav">
+      <a href="index.html">Αρχική</a>
+      <a href="presentation.html">Παρουσίαση</a>
+      <a href="hunt.html">Κυνήγι</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="ex-intro">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Δήμος Φαρσαλών · Ιστορική Τοπική Έκθεση</div>
+      <h1>Αχιλλέας — Ο ήρωας της Ιλιάδας και της Φθίας</h1>
+      <p>Είκοσι πίνακες με ιστορικά τεκμηριωμένα κείμενα. Η έκθεση ακολουθεί τη ζωή του ήρωα από τη γέννηση στη Φθία μέχρι το όνομά του που ήχησε στον κόσμο. Η φτέρνα και η Στύγα αναφέρονται ως μεταγενέστερη παράδοση, όχι ως Ομηρική.</p>
+      <button class="chip" id="btn-start">Έναρξη Πίνακα 1</button>
+    </section>
+
+    <section class="ex-viewer">
+      <div class="ex-stage" id="ex-stage">
+        <img id="ex-img" class="ex-media" src="" alt="" />
+        <div id="ex-fallback" class="panel-fallback" data-label=""></div>
+        <div class="ex-nav">
+          <button class="ex-btn-nav is-disabled" id="btn-prev">&#9664;</button>
+          <button class="ex-btn-nav" id="btn-next">&#9654;</button>
+        </div>
+        <span class="ex-counter" id="ex-counter">1 / 20</span>
+      </div>
+
+      <button class="ex-grid-toggle" id="btn-grid">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
+        Πλέγμα όλων των πινάκων
+      </button>
+
+      <div class="ex-grid" id="ex-grid"></div>
+
+      <div class="ex-actions">
+        <button class="ex-btn" id="btn-fs">Πλήρης Οθόνη</button>
+        <a class="ex-btn" href="index.html">Πίσω στην Αρχική</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="ex-fullscreen" id="ex-fs">
+    <button class="ex-close-fs" id="btn-close-fs">✕</button>
+    <img id="ex-fs-img" src="" alt="" />
+  </div>
+
+  <script src="media.js"></script>
+  <script src="exhibition-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var panels = EXHIBITION_PANELS;
+      var current = 0;
+      var total = panels.length;
+      var img = document.getElementById('ex-img');
+      var fallback = document.getElementById('ex-fallback');
+      var counter = document.getElementById('ex-counter');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+      var btnFs = document.getElementById('btn-fs');
+      var fs = document.getElementById('ex-fs');
+      var fsImg = document.getElementById('ex-fs-img');
+      var btnCloseFs = document.getElementById('btn-close-fs');
+      var btnGrid = document.getElementById('btn-grid');
+      var grid = document.getElementById('ex-grid');
+      var btnStart = document.getElementById('btn-start');
+      function imagePath(id) { return 'Exhibition/P' + id + '.jpg'; }
+      function thumbPath(id) { return 'Exhibition/P' + id + '.jpg'; }
+      function render(n) {
+        if (n < 0) n = 0;
+        if (n >= total) n = total - 1;
+        current = n;
+        var p = panels[current];
+        img.src = imagePath(p.id);
+        img.alt = p.title;
+        img.dataset.mediaWatched = '0';
+        img.className = 'ex-media';
+        fallback.style.display = 'none';
+        fallback.dataset.label = p.title;
+        counter.textContent = (current + 1) + ' / ' + total;
+        document.title = p.title + ' — Έκθεση Αχιλλέας • Δήμος Φαρσαλών 2026';
+        btnPrev.classList.toggle('is-disabled', current === 0);
+        btnNext.classList.toggle('is-disabled', current === total - 1);
+        if (window.AchillesMedia) { window.AchillesMedia.watch(img); }
+      }
+      function buildGrid() {
+        panels.forEach(function (p) {
+          var t = document.createElement('div');
+          t.className = 'ex-thumb';
+          t.dataset.id = p.id;
+          t.setAttribute('role', 'button');
+          t.setAttribute('tabindex', '0');
+          t.setAttribute('aria-label', 'Πίνακας ' + p.id + ': ' + p.title);
+          var num = document.createElement('span');
+          num.className = 'thumb-num';
+          num.textContent = p.id < 10 ? '0' + p.id : p.id;
+          t.appendChild(num);
+          var im = document.createElement('img');
+          im.src = thumbPath(p.id);
+          im.alt = p.title;
+          im.dataset.mediaWatched = '0';
+          t.appendChild(im);
+          if (window.AchillesMedia) { window.AchillesMedia.watch(im); }
+          t.addEventListener('click', function () { render(p.id - 1); });
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); render(p.id - 1); }
+          });
+          grid.appendChild(t);
+        });
+      }
+      btnPrev.addEventListener('click', function () { render(current - 1); });
+      btnNext.addEventListener('click', function () { render(current + 1); });
+      btnFs.addEventListener('click', function () {
+        fsImg.src = img.src;
+        fsImg.alt = img.alt;
+        fs.classList.add('is-open');
+      });
+      btnCloseFs.addEventListener('click', function () {
+        fs.classList.remove('is-open');
+        fsImg.src = '';
+      });
+      var gridOpen = false;
+      btnGrid.addEventListener('click', function () {
+        gridOpen = !gridOpen;
+        grid.classList.toggle('is-open', gridOpen);
+        btnGrid.textContent = gridOpen ? 'Απόκρυψη πλέγματος' : 'Πλέγμα όλων των πινάκων';
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') render(current - 1);
+        if (e.key === 'ArrowRight') render(current + 1);
+        if (e.key === 'Escape') fs.classList.remove('is-open');
+      });
+      btnStart.addEventListener('click', function () { render(0); });
+      buildGrid();
+      render(0);
+      if (window.AchillesMedia) { window.AchillesMedia.init(document.body); }
+    })();
+  </script>
+</body>
+</html>

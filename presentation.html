@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Παρουσίαση «Αχιλλέας» — Δήμος Φαρσαλών 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pr-bg: #080b10;
+      --pr-accent: #c07a3e;
+      --pr-accent-light: #e0a05f;
+      --pr-ivory: #efe6d5;
+      --pr-text: #ece8de;
+      --pr-muted: #b3ac9f;
+      --pr-line: rgba(192, 122, 62, 0.22);
+      --pr-dark: #0b0f19;
+    }
+    body { background: var(--pr-bg); color: var(--pr-text); overflow-x: hidden; }
+    .skip-link {
+      position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100;
+      transform: translateY(-180%); padding: 0.75rem 1rem;
+      border-radius: 10px; background: var(--pr-accent-light); color: #17120a;
+      font-weight: 700; transition: transform 0.3s cubic-bezier(0.22,0.61,0.36,1);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .pr-topbar {
+      width: min(1500px, 100%); margin: 0 auto;
+      padding: clamp(0.85rem, 2vh, 1.35rem) clamp(1.1rem, 4vw, 3.4rem) 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      position: relative; z-index: 2;
+    }
+    .pr-brand { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 44px; }
+    .pr-brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px;
+      border: 1px solid var(--pr-line); border-radius: 50%; color: var(--pr-accent-light);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(145deg, rgba(192, 122, 62, 0.15), rgba(192, 122, 62, 0.02)), rgba(9, 12, 20, 0.72);
+      box-shadow: inset 0 0 0 3px rgba(7, 10, 17, 0.9), 0 0 24px rgba(192, 122, 62, 0.12);
+    }
+    .pr-brand-copy { display: flex; flex-direction: column; gap: 0.08rem; }
+    .pr-brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      font-weight: 700; letter-spacing: 0.20em; color: var(--pr-ivory); line-height: 1.15;
+    }
+    .pr-brand-sub {
+      color: #8f5a2b; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .pr-topnav a {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0.45rem 0.9rem;
+      border: 1px solid transparent; border-radius: 999px; color: var(--pr-muted);
+      font-size: clamp(0.68rem, 0.8vw, 0.78rem); font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.3s, border-color 0.3s, background 0.3s;
+      text-decoration: none;
+    }
+    .pr-topnav a:hover, .pr-topnav a:focus-visible {
+      color: var(--pr-accent-light); border-color: var(--pr-line); background: rgba(192, 122, 62, 0.06);
+    }
+    .pr-deck {
+      width: min(1400px, 100%); margin: 0 auto; padding: 2rem clamp(1.1rem, 4vw, 3.4rem) 4rem;
+      position: relative; min-height: 76vh;
+    }
+    .pr-slide {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: safe center; gap: 1.25rem; text-align: center;
+      transition: opacity 0.5s ease; overflow-y: auto;
+      padding: 1.5rem 0.25rem 5.5rem;
+    }
+    .pr-slide.is-active { display: flex; }
+    .pr-kicker {
+      color: var(--pr-accent-light); font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+      font-weight: 600; letter-spacing: 0.30em; text-transform: uppercase;
+      border-bottom: 1px solid var(--pr-line); padding-bottom: 0.5rem;
+    }
+    .pr-title {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600;
+      font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.14; letter-spacing: -0.02em;
+      color: var(--pr-ivory); max-width: 900px; text-wrap: balance;
+      overflow-wrap: break-word; padding-top: 0.35rem;
+    }
+    .pr-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+      font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--pr-accent-light);
+    }
+    .pr-body {
+      max-width: 720px; color: var(--pr-muted); font-size: clamp(0.9rem, 1vw, 1.05rem);
+      line-height: 1.7; font-weight: 400; text-align: left;
+    }
+    .pr-body p { margin: 0 0 0.9rem 0; }
+    .pr-source {
+      margin-top: auto; display: block; color: var(--pr-muted);
+      font-size: clamp(0.68rem, 0.8vw, 0.78rem); font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; font-family: 'Inter', system-ui, sans-serif;
+    }
+    .pr-controls {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 1rem; z-index: 20;
+    }
+    .pr-btn-nav {
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--pr-line);
+      background: rgba(14, 19, 25, 0.72); color: var(--pr-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center; transition: all 0.3s;
+    }
+    .pr-btn-nav:hover, .pr-btn-nav:focus-visible {
+      background: var(--pr-accent); color: #17120a; border-color: var(--pr-accent-light);
+    }
+    .pr-btn-nav.is-disabled { opacity: 0.35; cursor: not-allowed; }
+    .pr-counter {
+      color: var(--pr-muted); font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+      font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: rgba(14, 19, 25, 0.6); padding: 0.35rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--pr-line);
+    }
+
+    /* Διαδραστική ασπίδα (διαφάνεια 12) */
+    .pr-shield {
+      width: min(620px, 85vw); height: min(420px, 60vh); max-height: 520px;
+      position: relative; border-radius: 50%; border: 3px double var(--pr-accent-light);
+      background: radial-gradient(circle at 50% 50%, #12181a 0%, #080b10 100%);
+      box-shadow: 0 0 60px rgba(192, 122, 62, 0.18), inset 0 0 40px rgba(0,0,0,0.7);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .pr-zone {
+      position: absolute; width: 92px; height: 92px; border-radius: 50%;
+      border: 1px solid rgba(192, 122, 62, 0.35);
+      background: rgba(14, 19, 25, 0.6); cursor: pointer; display: grid; place-items: center;
+      text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem;
+      line-height: 1.3; color: var(--pr-ivory); font-weight: 600; letter-spacing: 0.04em;
+      transition: all 0.35s cubic-bezier(0.22,0.61,0.36,1); z-index: 3;
+    }
+    .pr-zone:hover, .pr-zone:focus-visible {
+      transform: scale(1.25); border-color: var(--pr-accent-light);
+      box-shadow: 0 0 24px rgba(192, 122, 62, 0.45); background: rgba(192, 122, 62, 0.18);
+    }
+    .pr-zone.is-active {
+      background: var(--pr-accent); color: #17120a; border-color: var(--pr-accent-light);
+      box-shadow: 0 0 30px rgba(192, 122, 62, 0.6);
+    }
+    .pr-zone-desc {
+      position: absolute; left: 50%; top: 106%; transform: translateX(-50%);
+      max-width: 220px; text-align: center; color: var(--pr-muted);
+      font-size: 0.7rem; font-family: 'Inter', system-ui, sans-serif; opacity: 0;
+      transition: opacity 0.3s; pointer-events: none; padding-top: 0.4rem;
+    }
+    .pr-zone:hover ~ .pr-zone-desc,
+    .pr-zone:focus-visible ~ .pr-zone-desc,
+    .pr-zone.is-active ~ .pr-zone-desc { opacity: 1; }
+    .pr-zone-c { top: 6%; left: 50%; transform: translate(-50%, -50%); }
+    .pr-zone-tr { top: 20%; right: 8%; }
+    .pr-zone-tl { top: 20%; left: 8%; }
+    .pr-zone-r { top: 50%; right: 6%; transform: translateY(-50%); }
+    .pr-zone-l { top: 50%; left: 6%; transform: translateY(-50%); }
+    .pr-zone-b { bottom: 6%; left: 50%; transform: translate(-50%, 50%); }
+    .pr-shield-center {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--pr-accent-light);
+      background: #0b0f19; z-index: 5; display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+      color: var(--pr-accent-light); font-size: 1rem; letter-spacing: 0.08em;
+    }
+
+    .pr-modal {
+      position: fixed; inset: 0; z-index: 60; background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .pr-modal.is-open { display: flex; }
+    .pr-modal img { max-width: 88vw; max-height: 88vh; border-radius: 8px;
+      box-shadow: 0 0 70px rgba(0,0,0,0.9); display: block; }
+    .pr-close-modal {
+      position: absolute; top: 1.5rem; right: 1.5rem; z-index: 65;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--pr-line);
+      background: rgba(14, 19, 25, 0.72); color: var(--pr-ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .pr-actions {
+      position: fixed; bottom: 3rem; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.75rem; z-index: 20;
+    }
+    .pr-btn {
+      padding: 0.6rem 1.2rem; border-radius: 999px; border: 1px solid var(--pr-line);
+      background: rgba(14, 19, 25, 0.6); color: var(--pr-accent-light);
+      font-size: clamp(0.7rem, 0.8vw, 0.8rem); font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .pr-btn:hover, .pr-btn:focus-visible {
+      background: var(--pr-accent); color: #17120a; border-color: var(--pr-accent-light);
+    }
+    @media (max-width: 700px) {
+      .pr-controls { bottom: 1rem; gap: 0.6rem; }
+      .pr-btn-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+      .pr-shield { width: 90vw; height: 55vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <a href="#content" class="skip-link">Πήγαινε στο περιεχόμενο</a>
+
+  <header class="pr-topbar">
+    <div class="pr-brand">
+      <div class="pr-brand-mark">A</div>
+      <div class="pr-brand-copy">
+        <div class="pr-brand-name">ΑΧΙΛΛΕΑΣ</div>
+        <div class="pr-brand-sub">Παρουσίαση • 18 Διαφάνειες</div>
+      </div>
+    </div>
+    <nav class="pr-topnav">
+      <a href="index.html">Αρχική</a>
+      <a href="exhibition.html">Έκθεση</a>
+      <a href="hunt.html">Κυνήγι</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <div class="pr-deck" id="pr-deck">
+      <!-- Διαφάνειες γεμίζουν δυναμικά από το presentation-data.js -->
+    </div>
+
+    <div class="pr-controls">
+      <button class="pr-btn-nav is-disabled" id="pr-prev">&#9664;</button>
+      <span class="pr-counter" id="pr-counter">1 / 18</span>
+      <button class="pr-btn-nav" id="pr-next">&#9654;</button>
+    </div>
+
+    <div class="pr-modal" id="pr-modal">
+      <button class="pr-close-modal" id="pr-close-modal">✕</button>
+      <img id="pr-modal-img" src="" alt="" />
+    </div>
+
+    <div class="pr-actions">
+      <button class="pr-btn" onclick="window.location.href='index.html'">Πίσω στην Αρχική</button>
+      <button class="pr-btn" onclick="window.location.href='hunt.html'">Πάμε στο Κυνήγι</button>
+    </div>
+  </main>
+  <script src="presentation-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var slides = PRESENTATION_SLIDES;
+      var deck = document.getElementById('pr-deck');
+      var counter = document.getElementById('pr-counter');
+      var btnPrev = document.getElementById('pr-prev');
+      var btnNext = document.getElementById('pr-next');
+      var current = 0;
+      var total = slides.length;
+
+      function buildSlide(s) {
+        var el = document.createElement('section');
+        el.className = 'pr-slide';
+        el.dataset.id = s.id;
+        el.id = 'slide-' + s.id;
+
+        // Εικόνα φόντου διαφάνειας: presentation-assets/Sl{id}.jpg
+        // Το σκούρο gradient κρατά το κείμενο ευανάγνωστο πάνω στην εικόνα.
+        el.style.backgroundImage =
+          "linear-gradient(rgba(8, 11, 16, 0.70), rgba(8, 11, 16, 0.84)), url('presentation-assets/Sl" + s.id + ".jpg')";
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+        el.style.backgroundRepeat = 'no-repeat';
+
+        var kicker = s.kicker ? '<div class="pr-kicker">' + s.kicker + '</div>' : '';
+        var titleHtml = '';
+        if (s.type === 'cover') {
+          titleHtml = '<h1 class="pr-title" style="font-size:clamp(3rem,8vw,5rem);">' + s.title + '</h1>'
+            + '<div class="pr-subtitle">' + s.subtitle + '</div>';
+        } else {
+          titleHtml = '<h2 class="pr-title">' + s.title + '</h2>';
+        }
+        var bodyHtml = '';
+        if (Array.isArray(s.body)) {
+          bodyHtml = s.body.map(function (b) { return '<p>' + b + '</p>'; }).join('');
+        } else if (s.body) {
+          bodyHtml = '<p>' + s.body + '</p>';
+        }
+        var sourceHtml = s.source ? '<span class="pr-source">' + s.source + '</span>' : '';
+
+        el.innerHTML = kicker + titleHtml + '<div class="pr-body">' + bodyHtml + '</div>' + sourceHtml;
+
+        if (s.type === 'shield') {
+          buildShield(el, s.zones);
+        }
+
+        return el;
+      }
+
+      function buildShield(root, zones) {
+        var shield = document.createElement('div');
+        shield.className = 'pr-shield';
+        var center = document.createElement('div');
+        center.className = 'pr-shield-center';
+        center.textContent = 'ΑΣΠΙΔΑ';
+        shield.appendChild(center);
+
+        var positions = [
+          { c: 'pr-zone-c', t: 'Κέντρο' },
+          { c: 'pr-zone-tr', t: 'Απ' },
+          { c: 'pr-zone-tl', t: 'Απ' },
+          { c: 'pr-zone-r', t: 'Απ' },
+          { c: 'pr-zone-l', t: 'Απ' },
+          { c: 'pr-zone-b', t: 'Απ' }
+        ];
+
+        zones.forEach(function (z, i) {
+          var zone = document.createElement('button');
+          zone.className = 'pr-zone ' + positions[i].c;
+          zone.setAttribute('aria-label', z.label);
+          zone.textContent = z.label;
+          var desc = document.createElement('span');
+          desc.className = 'pr-zone-desc';
+          desc.textContent = z.desc;
+          zone.appendChild(desc);
+          zone.addEventListener('click', function () {
+            document.querySelectorAll('.pr-zone').forEach(function (z) { z.classList.remove('is-active'); });
+            zone.classList.add('is-active');
+            center.textContent = z.label;
+          });
+          zone.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zone.click(); }
+          });
+          shield.appendChild(zone);
+        });
+
+        root.appendChild(shield);
+      }
+
+      function render(n) {
+        if (n < 0) n = 0;
+        if (n >= total) n = total - 1;
+        current = n;
+
+        var s = slides[current];
+        deck.querySelectorAll('.pr-slide').forEach(function (el) {
+          el.classList.remove('is-active');
+        });
+        var target = document.getElementById('slide-' + s.id);
+        if (!target) {
+          target = buildSlide(s);
+          deck.appendChild(target);
+        }
+        target.classList.add('is-active');
+
+        counter.textContent = (current + 1) + ' / ' + total;
+        btnPrev.classList.toggle('is-disabled', current === 0);
+        btnNext.classList.toggle('is-disabled', current === total - 1);
+      }
+
+      btnPrev.addEventListener('click', function () { render(current - 1); });
+      btnNext.addEventListener('click', function () { render(current + 1); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') render(current - 1);
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') render(current + 1);
+        if (e.key === 'Home') render(0);
+        if (e.key === 'End') render(total - 1);
+      });
+
+      render(0);
+    })();
+  </script>
+</body>
+</html>

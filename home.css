@@ -1,0 +1,949 @@
+/* ============================================================
+   ΑΧΙΛΛΕΑΣ · ΔΗΜΟΣ ΦΑΡΣΑΛΩΝ 2026 — ΑΡΧΙΚΗ ΣΕΛΙΔΑ
+   Παλέτα: χαλκός (bronze) / αιγαιοπέλαγος (aegean) / ελεφαντόδοντο (ivory)
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b10;
+    --bg-2: #0d1218;
+    --panel: rgba(14, 19, 25, 0.78);
+    --bronze: #c07a3e;
+    --bronze-light: #e0a05f;
+    --bronze-dim: #8f5a2b;
+    --aegean: #1c4f6b;
+    --aegean-light: #6ea6c4;
+    --ivory: #efe6d5;
+    --cream: #efe6d5;
+    --text: #ece8de;
+    --muted: #b3ac9f;
+    --dim: #807a6f;
+    --line: rgba(192, 122, 62, 0.22);
+    --line-soft: rgba(192, 122, 62, 0.12);
+    --line-sea: rgba(110, 166, 196, 0.24);
+    --red: #cf6b57;
+    --purple: #b39cff;
+    --blue: #6ea6c4;
+    --shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --fast: 0.3s var(--ease);
+    --base: 0.55s var(--ease);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    background:
+        radial-gradient(ellipse 90% 60% at 78% 4%, rgba(192, 122, 62, 0.11) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 60% at 6% 96%, rgba(28, 79, 107, 0.28) 0%, transparent 66%),
+        radial-gradient(ellipse 55% 45% at 96% 88%, rgba(106, 62, 28, 0.14) 0%, transparent 70%),
+        linear-gradient(160deg, #090d12 0%, #080b10 52%, #06080c 100%);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(192, 122, 62, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 122, 62, 0.028) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 78%);
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background:
+        radial-gradient(circle at 84% 20%, rgba(28, 79, 107, 0.30), transparent 44%),
+        radial-gradient(circle at 76% 82%, rgba(192, 122, 62, 0.16), transparent 50%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, black 86%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, black 86%);
+}
+
+::selection {
+    background: var(--bronze);
+    color: #17120a;
+}
+
+:focus-visible {
+    outline: 3px solid var(--bronze-light);
+    outline-offset: 4px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-180%);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: var(--bronze-light);
+    color: #17120a;
+    font-weight: 700;
+    transition: transform var(--fast);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar,
+.home,
+.site-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.topbar {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: clamp(0.85rem, 2vh, 1.35rem) clamp(1.1rem, 4vw, 3.4rem) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--bronze-light);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background:
+        linear-gradient(145deg, rgba(192, 122, 62, 0.15), rgba(192, 122, 62, 0.02)),
+        rgba(9, 12, 20, 0.72);
+    box-shadow: inset 0 0 0 3px rgba(7, 10, 17, 0.9), 0 0 24px rgba(192, 122, 62, 0.12);
+}
+
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    color: var(--cream);
+    line-height: 1.15;
+}
+
+.brand-sub {
+    color: var(--bronze-dim);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color var(--fast), border-color var(--fast), background var(--fast);
+}
+
+.topnav a:hover,
+.topnav a:focus-visible {
+    color: var(--bronze-light);
+    border-color: var(--line);
+    background: rgba(192, 122, 62, 0.06);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.home {
+    width: min(1500px, 100%);
+    flex: 1;
+    margin: 0 auto;
+    padding: 0 clamp(1.1rem, 4vw, 3.4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.85rem, 2vh, 1.5rem);
+}
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: clamp(190px, 27vh, 285px);
+    padding: clamp(0.6rem, 1.5vh, 1.25rem) 0;
+    isolation: isolate;
+}
+
+.hero-glow {
+    position: absolute;
+    top: 50%;
+    left: -8%;
+    width: 48vw;
+    height: 26vw;
+    z-index: -1;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse at center, rgba(192, 122, 62, 0.12) 0%, transparent 66%);
+    pointer-events: none;
+}
+
+.hero-copy {
+    max-width: 980px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(0.55rem, 1.3vh, 0.9rem);
+    color: var(--bronze-light);
+    font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+    font-weight: 600;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: clamp(28px, 4vw, 58px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--bronze-dim), transparent);
+}
+
+.hero h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1em 0.28em;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    line-height: 0.85;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.hero-title-main {
+    color: var(--cream);
+    font-size: clamp(3.05rem, 6.2vw, 6.5rem);
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero-year {
+    color: var(--bronze-light);
+    font-size: clamp(2.2rem, 4.1vw, 4.35rem);
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.hero-year span {
+    font-size: 0.52em;
+    font-style: normal;
+    letter-spacing: 0.04em;
+}
+
+.hero-lede {
+    max-width: 690px;
+    margin-top: clamp(0.65rem, 1.7vh, 1.1rem);
+    color: var(--muted);
+    font-size: clamp(0.88rem, 1.03vw, 1.05rem);
+    font-weight: 300;
+    line-height: 1.62;
+    text-wrap: pretty;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0;
+    margin-top: clamp(0.65rem, 1.5vh, 1rem);
+    color: var(--dim);
+    font-size: clamp(0.58rem, 0.7vw, 0.68rem);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hero-meta span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.hero-meta span + span::before {
+    content: '◆';
+    padding: 0 0.8rem;
+    color: var(--bronze-dim);
+    font-size: 0.42rem;
+}
+
+.hero-seal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(140px, 15vw, 210px);
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: var(--bronze);
+    opacity: 0.78;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 0 26px rgba(192, 122, 62, 0.12));
+}
+
+.hero-seal::before,
+.hero-seal::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+}
+
+.hero-seal::before {
+    inset: 0;
+    background:
+        radial-gradient(circle at 38% 30%, rgba(192, 122, 62, 0.12), transparent 58%),
+        rgba(7, 10, 17, 0.38);
+}
+
+.hero-seal::after {
+    inset: 8%;
+    border-style: dashed;
+    opacity: 0.55;
+}
+
+.seal-ring {
+    position: absolute;
+    inset: 2.5%;
+    border: 1px solid rgba(192, 122, 62, 0.35);
+    border-radius: 50%;
+}
+
+.seal-ring-inner {
+    inset: 16%;
+    border-color: rgba(192, 122, 62, 0.28);
+}
+
+.seal-text {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.78rem, 1.12vw, 1.12rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: 0.24em;
+    text-align: center;
+}
+
+.seal-year {
+    position: absolute;
+    bottom: 20%;
+    z-index: 1;
+    padding-top: 0.28rem;
+    border-top: 1px solid var(--line);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.7rem, 0.95vw, 0.92rem);
+    letter-spacing: 0.12em;
+}
+
+/* ============================================================
+   EXPERIENCE CARDS
+   ============================================================ */
+.experiences {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1.15vw, 1.15rem);
+    min-height: clamp(270px, 41vh, 390px);
+}
+
+.experience-card {
+    --accent: var(--bronze);
+    position: relative;
+    display: flex;
+    min-height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: clamp(14px, 1.4vw, 20px);
+    background: #0b0f19;
+    box-shadow: var(--shadow);
+    isolation: isolate;
+    transition:
+        transform var(--base),
+        border-color var(--base),
+        box-shadow var(--base);
+}
+
+.card-exhibition { --accent: var(--bronze-light); }
+.card-presentation { --accent: var(--aegean-light); }
+.card-game { --accent: var(--red); }
+
+.card-media,
+.card-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.78) brightness(0.72);
+    transform: scale(1.015);
+    transition: transform 1.6s var(--ease), filter var(--base);
+}
+
+.card-scrim {
+    z-index: -1;
+    background:
+        linear-gradient(180deg,
+            rgba(6, 9, 15, 0.06) 0%,
+            rgba(6, 9, 15, 0.20) 34%,
+            rgba(6, 9, 15, 0.78) 68%,
+            rgba(6, 9, 15, 0.96) 100%),
+        linear-gradient(90deg, rgba(6, 9, 15, 0.42) 0%, transparent 58%);
+}
+
+.experience-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.experience-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    z-index: 3;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.55;
+    transition: opacity var(--base), height var(--base);
+}
+
+.card-number {
+    position: absolute;
+    top: clamp(0.7rem, 1.4vw, 1.15rem);
+    right: clamp(0.7rem, 1.4vw, 1.15rem);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: clamp(34px, 3vw, 42px);
+    height: clamp(34px, 3vw, 42px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    color: var(--accent);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.8rem, 1vw, 0.96rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: rgba(6, 9, 15, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    padding: clamp(0.9rem, 1.9vw, 1.55rem);
+    padding-top: 3.5rem;
+}
+
+.card-kicker {
+    color: var(--accent);
+    font-size: clamp(0.54rem, 0.66vw, 0.66rem);
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+}
+
+.card-title {
+    margin-top: 0.22rem;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.75rem, 2.7vw, 2.7rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.015em;
+}
+
+.card-text {
+    max-width: 94%;
+    margin-top: clamp(0.4rem, 0.8vh, 0.65rem);
+    color: rgba(236, 232, 222, 0.72);
+    font-size: clamp(0.72rem, 0.85vw, 0.88rem);
+    font-weight: 300;
+    line-height: 1.55;
+}
+
+.card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: clamp(0.65rem, 1.3vh, 0.95rem);
+    color: var(--accent);
+    font-size: clamp(0.64rem, 0.76vw, 0.76rem);
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.card-cta span {
+    transition: transform var(--fast);
+}
+
+.experience-card:hover,
+.experience-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.66);
+}
+
+.experience-card:hover .card-media img,
+.experience-card:focus-visible .card-media img {
+    transform: scale(1.06);
+    filter: saturate(0.92) brightness(0.80);
+}
+
+.experience-card:hover .card-cta span,
+.experience-card:focus-visible .card-cta span {
+    transform: translateX(4px);
+}
+
+.experience-card:hover::after,
+.experience-card:focus-visible::after {
+    height: 3px;
+    opacity: 1;
+}
+
+.experience-card.is-pressed {
+    transform: scale(0.992);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: clamp(0.55rem, 1.3vh, 0.9rem) clamp(1.1rem, 4vw, 3.4rem) clamp(0.7rem, 1.7vh, 1.15rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line-soft);
+}
+
+.footer-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dim);
+    font-size: clamp(0.55rem, 0.65vw, 0.65rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footer-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bronze);
+    box-shadow: 0 0 8px rgba(192, 122, 62, 0.7);
+}
+
+.footer-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.4rem);
+}
+
+.footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    color: var(--muted);
+    font-size: clamp(0.58rem, 0.7vw, 0.68rem);
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    transition: color var(--fast);
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+    color: var(--bronze-light);
+}
+
+/* ============================================================
+   ENTRANCE ANIMATION
+   ============================================================ */
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.is-ready .hero-copy {
+    animation: rise-in 0.85s var(--ease) both;
+}
+
+.is-ready .hero-seal {
+    animation: rise-in 1s 0.12s var(--ease) both;
+}
+
+.is-ready .experience-card {
+    animation: rise-in 0.85s var(--ease) both;
+}
+
+.is-ready .experience-card:nth-child(1) { animation-delay: 0.18s; }
+.is-ready .experience-card:nth-child(2) { animation-delay: 0.28s; }
+.is-ready .experience-card:nth-child(3) { animation-delay: 0.38s; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1120px) {
+    .hero-seal {
+        width: clamp(120px, 14vw, 160px);
+    }
+
+    .hero-title-main {
+        font-size: clamp(2.9rem, 6.4vw, 5rem);
+    }
+
+    .hero-year {
+        font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+    }
+
+    .card-text {
+        display: none;
+    }
+
+    .experiences {
+        min-height: clamp(240px, 36vh, 330px);
+    }
+}
+
+@media (max-width: 860px) {
+    body::after {
+        opacity: 0.15;
+        mask-image: linear-gradient(180deg, transparent 0%, black 75%);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 75%);
+    }
+
+    .topnav a {
+        padding-inline: 0.65rem;
+        letter-spacing: 0.04em;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 0.5rem;
+    }
+
+    .hero-seal {
+        display: none;
+    }
+
+    .hero-title-main {
+        font-size: clamp(2.7rem, 9vw, 4.4rem);
+    }
+
+    .hero-year {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    .experiences {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .experience-card {
+        min-height: clamp(190px, 27vh, 260px);
+    }
+
+    .card-text {
+        display: block;
+    }
+}
+
+@media (max-width: 620px) {
+    .topbar {
+        padding-top: 0.7rem;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 0.82rem;
+    }
+
+    .brand-name {
+        font-size: 0.84rem;
+        letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+        font-size: 0.48rem;
+        letter-spacing: 0.16em;
+    }
+
+    .topnav a {
+        font-size: 0;
+        width: 42px;
+        justify-content: center;
+        border-color: var(--line-soft);
+    }
+
+    .topnav a span {
+        font-size: 0.95rem;
+    }
+
+    .home {
+        justify-content: flex-start;
+        gap: 0.7rem;
+        padding-top: 0.7rem;
+    }
+
+    .hero h1 {
+        display: block;
+    }
+
+    .hero-title-main {
+        display: block;
+        font-size: clamp(2.55rem, 13.2vw, 3.5rem);
+    }
+
+    .hero-year {
+        display: block;
+        margin-top: 0.35rem;
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .hero-lede {
+        font-size: 0.86rem;
+        line-height: 1.55;
+    }
+
+    .hero-meta {
+        gap: 0.28rem 0;
+        font-size: 0.51rem;
+        letter-spacing: 0.09em;
+    }
+
+    .hero-meta span + span::before {
+        padding-inline: 0.45rem;
+    }
+
+    .experience-card {
+        min-height: 210px;
+    }
+
+    .card-title {
+        font-size: 2rem;
+    }
+
+    .card-text {
+        font-size: 0.74rem;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .footer-note {
+        font-size: 0.49rem;
+        letter-spacing: 0.04em;
+    }
+
+    .footer-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 861px) {
+    .topbar {
+        padding-top: 0.65rem;
+    }
+
+    .hero {
+        min-height: 175px;
+        padding-block: 0.35rem;
+    }
+
+    .hero-lede {
+        margin-top: 0.5rem;
+        font-size: 0.84rem;
+    }
+
+    .hero-meta {
+        margin-top: 0.5rem;
+    }
+
+    .experiences {
+        min-height: 260px;
+    }
+
+    .card-body {
+        padding: 0.95rem;
+        padding-top: 2.7rem;
+    }
+
+    .card-title {
+        font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+    }
+
+    .card-text {
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================================
+   PLACEHOLDER ΕΙΚΟΝΩΝ (βλ. media.js)
+   Όσο λείπει ένα JPG, η θέση εικόνας γεμίζει με gradient και
+   το label της (data-label). Μόλις μπει το αρχείο, εμφανίζεται
+   κανονικά χωρίς καμία αλλαγή κώδικα.
+   ============================================================ */
+.media-fallback {
+    background:
+        linear-gradient(135deg, rgba(192, 122, 62, 0.26) 0%, rgba(28, 79, 107, 0.32) 52%, rgba(8, 11, 16, 0.94) 100%),
+        repeating-linear-gradient(45deg, rgba(239, 230, 213, 0.045) 0 2px, transparent 2px 10px);
+}
+
+.media-fallback > img {
+    transition: opacity var(--base);
+}
+
+.media-fallback.is-missing > img {
+    display: none;
+}
+
+.media-fallback.is-missing::before {
+    content: attr(data-label);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: rgba(239, 230, 213, 0.84);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(0.85rem, 1.25vw, 1.15rem);
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.media-fallback.is-missing::after {
+    content: 'εικόνα σε αναμονή';
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(239, 230, 213, 0.22);
+    border-radius: 999px;
+    background: rgba(8, 11, 16, 0.55);
+    color: rgba(239, 230, 213, 0.72);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Οι κάρτες της αρχικής δεν χρειάζονται label: έχουν τίτλο. */
+.card-media.is-missing::before,
+.card-media.is-missing::after {
+    content: none;
+}
+

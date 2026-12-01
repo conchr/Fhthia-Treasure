@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ο Θησαυρός της Φθίας — Το Μαντείο των Φαρσάλων</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #996515;
+      --obsidian: #0E0D0B;
+      --marble: #1A1815;
+      --parchment: #F4EBD9;
+      --parchment-dark: #E2D1B3;
+      --crimson: #8B1E1E;
+      --crimson-glow: rgba(185, 28, 28, 0.45);
+      --aegean: #164E63;
+      --aegean-glow: rgba(14, 116, 144, 0.45);
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background-color: var(--obsidian);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+      color: #F8F5EE;
+      overflow-x: hidden;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Αρχαιοελληνικός Μαίανδρος (Border Pattern) */
+    .meander-bar {
+      height: 14px;
+      width: 100%;
+      background-color: #14120F;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' viewBox='0 0 32 14'%3E%3Cpath d='M0 1h32M0 13h32M3 13V4h10v6H7V7h3M19 1v9h10V4h-6v3h3' fill='none' stroke='%23D4AF37' stroke-width='1.5' opacity='0.75'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Υφή Περγαμηνής */
+    .parchment-card {
+      background: linear-gradient(145deg, #F7EFE0 0%, #EADBC0 100%);
+      color: #261C12;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(153, 101, 21, 0.22);
+      border: 2px solid #C59B27;
+    }
+
+    /* Χρυσό Περίγραμμα & Λάμψη */
+    .gold-border {
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.75);
+    }
+
+    .priority-active {
+      border: 3px solid #FACC15 !important;
+      box-shadow: 0 0 35px rgba(250, 204, 21, 0.55), inset 0 0 20px rgba(250, 204, 21, 0.15) !important;
+      transform: scale(1.01);
+      transition: all 0.35s ease;
+    }
+
+    /* Κινούμενα Σχέδια (Animations) */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    /* Ρυθμίσεις Εκτύπωσης */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+        padding: 20px;
+        border: 4px double #1a1a1a;
+        margin-bottom: 20px;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+
+  <!-- ΚΟΡΥΦΑΙΑ ΜΠΑΡΑ (HEADER) -->
+  <header class="w-full bg-[#12100D]/95 backdrop-blur-md border-b border-amber-500/40 sticky top-0 z-30">
+    <div class="meander-bar"></div>
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Τίτλος & Έμβλημα -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 via-amber-600 to-amber-900 p-0.5 flex items-center justify-center shadow-lg">
+          <div class="w-full h-full rounded-full bg-[#16130E] flex items-center justify-center text-amber-400">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M16 34C16 20 23 12 32 12C41 12 48 20 48 34V48L38 54V38H34V46H30V38H26V54L16 48V34Z" fill="rgba(212,175,55,0.2)"/>
+              <path d="M24 13C24 7 40 7 40 13" stroke-linecap="round"/>
+              <path d="M12 10C22 4 42 4 52 10" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-cinzel text-xl sm:text-2xl md:text-3xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">
+            Ο ΘΗΣΑΥΡΟΣ ΤΗΣ ΦΘΙΑΣ
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-200/80 tracking-widest uppercase font-semibold">
+            Το Μαντείο των Φαρσάλων • Διαδραστικό Κυνήγι Γνώσης
+          </p>
+        </div>
+      </div>
+
+      <!-- Κουμπιά Ελέγχου Συντονιστή -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-lg bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Πίσω στην Αρχική">
+          <span>🏛️</span>
+          <span class="hidden sm:inline">Αρχική</span>
+        </a>
+
+        <button id="btn-sound" onclick="toggleSound()" class="px-3 py-2 rounded-lg bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Ενεργοποίηση/Απενεργοποίηση Ήχου">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">Ήχος: Ενεργός</span>
+        </button>
+
+        <button onclick="openPrintModal()" class="px-3 py-2 rounded-lg bg-amber-700/80 hover:bg-amber-600 border border-amber-400 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+          <span>🖼️</span>
+          <span>10 Εικόνες & Κωδικοί (Εκτύπωση)</span>
+        </button>
+
+        <button onclick="openGuideModal()" class="px-3 py-2 rounded-lg bg-cyan-900/90 hover:bg-cyan-800 border border-cyan-400 text-cyan-100 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+          <span>📜</span>
+          <span>Οδηγός Συντονιστή</span>
+        </button>
+
+        <button onclick="confirmReset()" class="px-3 py-2 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/40 text-red-200 text-xs sm:text-sm font-semibold flex items-center gap-1 transition cursor-pointer" title="Επανεκκίνηση Παιχνιδιού">
+          <span>↻</span>
+          <span class="hidden lg:inline">Επαναφορά</span>
+        </button>
+      </div>
+    </div>
+    <div class="meander-bar"></div>
+  </header>
+
+  <!-- ΣΕΛΙΔΑ 1: ΑΠΛΕΣ ΟΔΗΓΙΕΣ & 1ος ΓΡΙΦΟΣ ΕΠΙΛΟΓΗΣ ΟΜΑΔΑΣ -->
+  <section id="page-intro" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center space-y-6">
+    <!-- Κάρτα Γρήγορων Οδηγιών -->
+    <div class="parchment-card rounded-3xl p-5 sm:p-8 border-2 border-amber-500 shadow-2xl">
+      <div class="text-center mb-5">
+        <span class="px-4 py-1 rounded-full bg-amber-900 text-amber-200 font-cinzel font-bold text-xs tracking-widest uppercase">
+          Καλως Ηρθατε στην Αρχαια Φθια
+        </span>
+        <h2 class="font-cinzel text-2xl sm:text-4xl font-black text-amber-950 mt-2">
+          Πώς Παίζεται το Κυνήγι Θησαυρού
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+        <div class="p-4 rounded-2xl bg-amber-950/10 border border-amber-800/25 space-y-1.5">
+          <div class="text-2xl">🖼️ <strong>1. Βρείτε την 1η Εικόνα</strong></div>
+          <p class="text-sm text-stone-900 leading-relaxed">
+            Διαβάστε το αίνιγμα της οθόνης και βρείτε ποια εικόνα από την <strong>1η Ομάδα Εικόνων</strong> περιγράφει. Στη <strong>λεζάντα</strong> της κρύβεται ένας 2ος γρίφος!
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-950/10 border border-amber-800/25 space-y-1.5">
+          <div class="text-2xl">🔑 <strong>2. Βρείτε τον Κωδικό</strong></div>
+          <p class="text-sm text-stone-900 leading-relaxed">
+            Ο γρίφος της λεζάντας σάς οδηγεί σε μια εικόνα της <strong>2ης Ομάδας Εικόνων</strong>. Πίσω της είναι γραμμένος ο μυστικός <strong>Κωδικός</strong> για την οθόνη!
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-950/10 border border-amber-800/25 space-y-1.5">
+          <div class="text-2xl">⚡ <strong>3. Πρώτος στην Οθόνη</strong></div>
+          <p class="text-sm text-stone-900 leading-relaxed">
+            Γυρίστε τρέχοντας και πατήστε πρώτοι τον κωδικό. Όποιος προλάβει, <strong>κλειδώνει την οθόνη</strong>, λύνει τον γρίφο γνώσης και φτάνει στον <strong>Θησαυρό</strong>!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1ος Γρίφος Προτεραιότητας για Επιλογή Ομάδας -->
+    <div id="intro-riddle-box" class="rounded-3xl bg-[#16130F]/95 gold-border p-5 sm:p-7 text-center space-y-4">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-yellow-400 text-black font-cinzel font-black text-xs tracking-wider uppercase">
+        ⚔️ 1ος Γρίφος Κατάταξης • Ποιος Διαλέγει Ομάδα;
+      </div>
+      <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-amber-300">
+        Λύστε πρώτοι τον γρίφο για να διαλέξετε το έμβλημά σας!
+      </h3>
+      <p class="font-playfair text-base sm:text-xl text-stone-100 max-w-2xl mx-auto leading-relaxed">
+        «Είμαι η αρχαία ονομασία της πατρίδας μας, των Φαρσάλων, εκεί όπου βασίλεψε ο Πηλέας και μεγάλωσε ο μεγαλύτερος ήρωας της Ελλάδας. Ποιο είναι το όνομά μου; (4 γράμματα: <strong class="text-amber-300 font-mono">_ _ _ Α</strong>)»
+      </p>
+
+      <!-- Πλακίδια Απάντησης 1ου Γρίφου -->
+      <div id="intro-tiles" class="min-h-[50px] max-w-md mx-auto px-3 py-1.5 rounded-xl bg-stone-950 border-2 border-amber-500/60 flex flex-wrap items-center justify-center gap-2">
+        <span class="text-stone-500 text-xs sm:text-sm italic">Πατήστε τα γράμματα παρακάτω...</span>
+      </div>
+
+      <!-- Εικονικό Αλφάβητο Αρχικής Σελίδας -->
+      <div id="intro-keyboard" class="max-w-2xl mx-auto space-y-2"></div>
+
+      <p id="intro-error" class="hidden text-sm font-bold text-red-400 bg-red-950/70 px-4 py-2 rounded-xl border border-red-500/40 max-w-md mx-auto"></p>
+
+      <!-- Επιλογή Ομάδας (Εμφανίζεται μόλις λυθεί ο 1ος γρίφος) -->
+      <div id="team-choice-panel" class="hidden pt-3 space-y-4 border-t border-amber-500/30">
+        <div class="text-emerald-400 font-cinzel font-black text-lg sm:text-2xl">
+          ✓ ΣΩΣΤΑ! Η ΑΠΑΝΤΗΣΗ ΕΙΝΑΙ «ΦΘΙΑ»!
+        </div>
+        <p class="text-sm sm:text-base text-amber-200 font-semibold">
+          Η ομάδα που έλυσε πρώτη τον γρίφο επιλέγει όνομα (η άλλη ομάδα παίρνει αυτόματα το δεύτερο):
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <button onclick="selectFirstTeam('myrmidons')" class="p-4 rounded-2xl bg-gradient-to-r from-red-900 to-red-800 hover:from-red-800 hover:to-red-700 border-2 border-amber-400 text-white font-cinzel font-black text-lg sm:text-xl shadow-xl cursor-pointer transition transform hover:scale-105">
+            🛡️ ΓΙΝΟΜΑΣΤΕ ΟΙ «ΜΥΡΜΙΔΟΝΕΣ»
+          </button>
+          <button onclick="selectFirstTeam('achaeans')" class="p-4 rounded-2xl bg-gradient-to-r from-cyan-900 to-sky-800 hover:from-cyan-800 hover:to-sky-700 border-2 border-amber-400 text-white font-cinzel font-black text-lg sm:text-xl shadow-xl cursor-pointer transition transform hover:scale-105">
+            🔱 ΓΙΝΟΜΑΣΤΕ ΟΙ «ΑΧΑΙΟΙ»
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΣΕΛΙΔΑ 2: ΚΥΡΙΑ ΑΡΕΝΑ ΠΑΙΧΝΙΔΙΟΥ (ΔΙΠΛΗ ΟΘΟΝΗ: ΜΥΡΜΙΔΟΝΕΣ vs ΑΧΑΙΟΙ) -->
+  <main id="page-game" class="hidden flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7 items-stretch">
+    
+    <!-- ΑΡΙΣΤΕΡΗ ΣΤΗΛΗ: ΜΥΡΜΙΔΟΝΕΣ -->
+    <section id="panel-myrmidons" class="rounded-2xl bg-gradient-to-b from-[#2A1010]/90 via-[#181210]/95 to-[#120E0C]/95 gold-border flex flex-col justify-between overflow-hidden relative transition-all duration-300">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-red-950 via-red-900/80 to-red-950 border-b border-amber-500/40 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-red-950 border-2 border-amber-400 flex items-center justify-center text-amber-300 shadow-inner">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="32" cy="32" r="24" fill="rgba(212,175,55,0.15)"/>
+              <ellipse cx="32" cy="22" rx="4" ry="5" fill="currentColor"/>
+              <ellipse cx="32" cy="31" rx="3.5" ry="4" fill="currentColor"/>
+              <ellipse cx="32" cy="42" rx="5.5" ry="7" fill="currentColor"/>
+              <path d="M22 26L28 30M42 26L36 30M20 34L28 33M44 34L36 33M22 42L27 38M42 42L37 38" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-cinzel text-xl sm:text-2xl font-black text-amber-300 tracking-wide">ΜΥΡΜΙΔΟΝΕΣ</h2>
+            <p class="text-xs text-red-200/80 font-medium">Οθόνη → 1η Ομάδα (Λεζάντα) → 2η Ομάδα (Κωδικός)</p>
+          </div>
+        </div>
+        <div id="progress-myrmidons" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <div id="content-myrmidons" class="p-4 sm:p-6 flex-1 flex flex-col justify-between"></div>
+    </section>
+
+    <!-- ΔΕΞΙΑ ΣΤΗΛΗ: ΑΧΑΙΟΙ -->
+    <section id="panel-achaeans" class="rounded-2xl bg-gradient-to-b from-[#0E2433]/90 via-[#11171D]/95 to-[#0C1014]/95 gold-border flex flex-col justify-between overflow-hidden relative transition-all duration-300">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-cyan-950 via-sky-900/80 to-cyan-950 border-b border-amber-500/40 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cyan-950 border-2 border-amber-400 flex items-center justify-center text-amber-300 shadow-inner">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="32" cy="32" r="24" fill="rgba(212,175,55,0.15)"/>
+              <path d="M16 38C21 33 26 43 32 38C38 33 43 43 48 38" stroke-linecap="round"/>
+              <path d="M16 45C21 40 26 50 32 45C38 40 43 50 48 45" stroke-linecap="round"/>
+              <path d="M32 14L27 25H37L32 14Z" fill="currentColor"/>
+              <line x1="32" y1="24" x2="32" y2="50" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-cinzel text-xl sm:text-2xl font-black text-amber-300 tracking-wide">ΑΧΑΙΟΙ</h2>
+            <p class="text-xs text-cyan-200/80 font-medium">Οθόνη → 1η Ομάδα (Λεζάντα) → 2η Ομάδα (Κωδικός)</p>
+          </div>
+        </div>
+        <div id="progress-achaeans" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <div id="content-achaeans" class="p-4 sm:p-6 flex-1 flex flex-col justify-between"></div>
+    </section>
+
+  </main>
+
+  <!-- ΥΠΟΣΕΛΙΔΟ -->
+  <footer class="w-full py-2 px-4 text-center text-xs text-amber-200/50 border-t border-amber-500/20 bg-[#0D0B09]">
+    Εκπαιδευτική Δράση Τοπικής Ιστορίας & Μυθολογίας • Φάρσαλα — Αρχαία Φθία
+  </footer>
+
+  <!-- MODAL 1: ΕΚΤΥΠΩΣΗ ΤΩΝ 2 ΟΜΑΔΩΝ ΕΙΚΟΝΩΝ (5 ΠΥΛΕΣ ΜΕ ΛΕΖΑΝΤΑ + 5 ΚΡΥΨΩΝΕΣ ΜΕ ΚΩΔΙΚΟ) -->
+  <div id="modal-print" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#1B1814] border-2 border-amber-500 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 bg-stone-900 border-b border-amber-500/40 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-amber-300">🖼️ Οι 2 Ομάδες Εικόνων (10 Καρτέλες Εκτύπωσης)</h3>
+          <p class="text-xs sm:text-sm text-stone-300">
+            <strong>1η Ομάδα Εικόνων:</strong> Έχουν λεζάντα-γρίφο στο κάτω μέρος. <strong>2η Ομάδα Εικόνων:</strong> Κρύβουν από πίσω τον μυστικό κωδικό!
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm flex items-center gap-2 shadow-lg cursor-pointer">
+            <span>🖨️</span>
+            <span>Εκτύπωση Όλων (A4)</span>
+          </button>
+          <button onclick="closeModal('modal-print')" class="px-3 py-2 rounded-xl bg-stone-700 hover:bg-stone-600 text-white font-bold text-sm cursor-pointer">
+            ✕ Κλείσιμο
+          </button>
+        </div>
+      </div>
+
+      <div id="print-area" class="p-5 overflow-y-auto space-y-8 bg-stone-950/60">
+        <!-- Γεμίζει δυναμικά με τις 5 εικόνες της 1ης ομάδας & τις 5 εικόνες της 2ης ομάδας -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ΠΛΗΡΗΣ ΟΔΗΓΟΣ ΣΥΝΤΟΝΙΣΤΗ (1η ΟΜΑΔΑ + ΛΕΖΑΝΤΕΣ + 2η ΟΜΑΔΑ + ΚΩΔΙΚΟΙ + ΔΙΑΔΡΟΜΕΣ) -->
+  <div id="modal-guide" class="fixed inset-0 bg-black/88 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-6">
+    <div class="bg-[#1B1814] border-2 border-cyan-500 rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 bg-stone-900 border-b border-cyan-500/40 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-cyan-300">📜 Πλήρης Οδηγός Συντονιστή & Χάρτης 2ης Ομάδας Εικόνων</h3>
+          <p class="text-xs text-stone-300">Όλα όσα πρέπει να γνωρίζετε για το στήσιμο, τις λεζάντες, τη 2η ομάδα εικόνων και τη ροή των ομάδων</p>
+        </div>
+        <button onclick="closeModal('modal-guide')" class="px-4 py-2 rounded-lg bg-stone-700 hover:bg-stone-600 text-white font-bold text-sm cursor-pointer">✕ Κλείσιμο</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6 text-sm text-stone-200">
+        
+        <!-- 1. Κανόνες Στησίματος Χώρου -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-amber-950/35 border border-amber-500/40 space-y-2">
+            <h4 class="font-cinzel font-bold text-amber-300 text-base flex items-center gap-2">
+              <span>🏛️</span> Βήμα 1: Στήσιμο 1ης Ομάδας Εικόνων (Οι 5 Πύλες)
+            </h4>
+            <ul class="list-disc list-inside space-y-1 text-stone-200 text-xs sm:text-sm leading-relaxed">
+              <li>Τοποθετήστε τις <strong>5 Εικόνες της 1ης Ομάδας</strong> σε εμφανή σημεία της αίθουσας/αυλής.</li>
+              <li><strong>ΠΡΟΣΟΧΗ:</strong> Βεβαιωθείτε ότι η <strong>λεζάντα-γρίφος</strong> στο κάτω μέρος κάθε εικόνας είναι ευανάγνωστη! Αυτή η λεζάντα είναι το «κλειδί» που στέλνει τα παιδιά στη 2η Ομάδα Εικόνων.</li>
+              <li>Πίσω από την 1η Ομάδα <strong>δεν</strong> υπάρχει κωδικός — υπάρχει μόνο το αίνιγμα της λεζάντας.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-cyan-950/35 border border-cyan-500/40 space-y-2">
+            <h4 class="font-cinzel font-bold text-cyan-300 text-base flex items-center gap-2">
+              <span>🔑</span> Βήμα 2: Στήσιμο 2ης Ομάδας Εικόνων (Οι 5 Κρυψώνες)
+            </h4>
+            <ul class="list-disc list-inside space-y-1 text-stone-200 text-xs sm:text-sm leading-relaxed">
+              <li>Τοποθετήστε τις <strong>5 Εικόνες της 2ης Ομάδας</strong> σε <strong>διαφορετικά σημεία</strong> (όχι δίπλα στις αντίστοιχες της 1ης ομάδας, ώστε τα παιδιά να ψάξουν!).</li>
+              <li><strong>ΠΡΟΣΟΧΗ:</strong> Κολλήστε στην <strong>πίσω όψη</strong> κάθε εικόνας της 2ης Ομάδας τον αντίστοιχο <strong>Μυστικό Κωδικό</strong> (`ΥΔΩΡ`, `ΑΣΠΙΣ`, `ΣΤΥΓΑ`, `ΤΕΙΧΟΣ`, `ΦΘΙΑ`), ή βάλτε ένα μικρό κουτί/φάκελο ακριβώς από πίσω της.</li>
+              <li>Αυτή η 2η ομάδα εικόνων <strong>δεν έχει λεζάντα</strong> — τα παιδιά την αναγνωρίζουν μόνο από την περιγραφή της λεζάντας της 1ης εικόνας!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Η Σειρά των 2 Ομάδων (Μυρμιδόνες vs Αχαιοί) -->
+        <div class="p-4 rounded-2xl bg-stone-900/90 border border-amber-500/30 space-y-2">
+          <h4 class="font-cinzel font-bold text-amber-300 text-base">⚔️ Η Κρυφή Σειρά των 2 Ομάδων (Για να μη συγκρούονται στον χώρο)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-red-950/40 border border-red-500/30">
+              <strong class="text-red-300 font-cinzel">🛡️ ΜΥΡΜΙΔΟΝΕΣ:</strong>
+              <div class="mt-1 text-stone-200">
+                1η Αποστολή: <strong>Σταθμός 1</strong> (Απιδανός → Υδρία) <br>
+                2η Αποστολή: <strong>Σταθμός 2</strong> (Μυρμήγκι → Ασπίδα) <br>
+                3η Αποστολή: <strong>Σταθμός 3</strong> (Θέτιδα → Ναός) <br>
+                4η Αποστολή: <strong>Σταθμός 4</strong> (Τείχη → Νόμισμα) <br>
+                5η Αποστολή: <strong>Τελικός Σταθμός 5</strong> (Λύρα/Δόρυ → Στέμμα/Κλειδί)
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30">
+              <strong class="text-cyan-300 font-cinzel">🔱 ΑΧΑΙΟΙ (Αντίστροφη Πορεία):</strong>
+              <div class="mt-1 text-stone-200">
+                1η Αποστολή: <strong>Σταθμός 4</strong> (Τείχη → Νόμισμα) <br>
+                2η Αποστολή: <strong>Σταθμός 3</strong> (Θέτιδα → Ναός) <br>
+                3η Αποστολή: <strong>Σταθμός 2</strong> (Μυρμήγκι → Ασπίδα) <br>
+                4η Αποστολή: <strong>Σταθμός 1</strong> (Απιδανός → Υδρία) <br>
+                5η Αποστολή: <strong>Τελικός Σταθμός 5</strong> (Λύρα/Δόρυ → Στέμμα/Κλειδί)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Αναλυτικός Πίνακας Αντιστοίχισης 1ης -> 2ης Ομάδας -> Κωδικού -> Λύσης -->
+        <div class="space-y-2">
+          <h4 class="font-cinzel font-bold text-amber-300 text-base">🗺️ Πλήρης Πίνακας Αντιστοίχισης (1η Ομάδα → Λεζάντα → 2η Ομάδα → Κωδικός)</h4>
+          <div class="overflow-x-auto rounded-xl border border-amber-500/30">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-900 text-amber-300 text-xs uppercase tracking-wider">
+                  <th class="p-3 border border-amber-500/30">Σταθμός</th>
+                  <th class="p-3 border border-amber-500/30">1η Ομάδα Εικόνων (Πύλη)</th>
+                  <th class="p-3 border border-amber-500/30">Τι γράφει η Λεζάντα της 1ης Εικόνας</th>
+                  <th class="p-3 border border-amber-500/30 bg-cyan-950/40 text-cyan-300">2η Ομάδα Εικόνων (Πού πάνε μετά)</th>
+                  <th class="p-3 border border-amber-500/30 bg-amber-950/40">Κωδικός Πίσω από 2η Εικόνα</th>
+                  <th class="p-3 border border-amber-500/30">Απάντηση Γρίφου Οθόνης</th>
+                </tr>
+              </thead>
+              <tbody id="guide-table-body" class="divide-y divide-amber-500/20 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ΕΠΙΒΕΒΑΙΩΣΗ ΕΠΑΝΑΦΟΡΑΣ -->
+  <div id="modal-reset" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#1D1915] border-2 border-red-500/70 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-4xl mb-3">⚠️</div>
+      <h3 class="font-cinzel text-xl font-bold text-amber-300 mb-2">Επαναφορά Παιχνιδιού;</h3>
+      <p class="text-sm text-stone-300 mb-6">Θα μηδενιστεί η πρόοδος και των δύο ομάδων και το παιχνίδι θα ξεκινήσει από την αρχή.</p>
+      <div class="flex justify-center gap-3">
+        <button onclick="closeModal('modal-reset')" class="px-5 py-2.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-white font-semibold cursor-pointer">Ακύρωση</button>
+        <button onclick="resetGame()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold shadow-lg cursor-pointer">Ναι, Επαναφορά</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ΟΘΟΝΗ ΜΕΓΑΛΟΥ ΦΙΝΑΛΕ (ΑΠΟΚΑΛΥΨΗ ΑΧΙΛΛΕΑ) -->
+  <div id="victory-overlay" class="fixed inset-0 bg-[#0A0907]/95 z-50 hidden flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+    <div class="relative z-20 max-w-4xl w-full parchment-card rounded-3xl p-6 sm:p-10 text-center border-4 border-amber-500 shadow-[0_0_80px_rgba(212,175,55,0.65)]">
+      <div class="inline-block px-5 py-1.5 rounded-full bg-amber-900 text-amber-200 font-cinzel font-bold text-sm sm:text-base tracking-widest uppercase mb-3 shadow">
+        🏆 ΝΙΚΗΤΕΣ: <span id="winner-team-name">ΜΥΡΜΙΔΟΝΕΣ</span> 🏆
+      </div>
+
+      <h2 class="font-cinzel text-3xl sm:text-5xl font-black text-amber-950 tracking-wide mb-2">
+        Ο ΘΗΣΑΥΡΟΣ ΤΗΣ ΦΘΙΑΣ ΑΠΟΚΑΛΥΦΘΗΚΕ!
+      </h2>
+      <p class="font-playfair italic text-lg sm:text-2xl text-amber-900 font-semibold mb-6">
+        «Ο ενδοξότερος ήρωας που γέννησε ποτέ η γη των Φαρσάλων...»
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-amber-950/10 rounded-2xl p-5 border border-amber-700/30 mb-6">
+        <div class="md:col-span-5 flex justify-center">
+          <div id="achilles-finale-art" class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-[#1A1510] p-3 border-2 border-amber-600 shadow-xl flex items-center justify-center"></div>
+        </div>
+        <div class="md:col-span-7 text-left space-y-3">
+          <h3 class="font-cinzel text-3xl sm:text-4xl font-black text-red-900">ΑΧΙΛΛΕΑΣ</h3>
+          <p class="text-sm sm:text-base font-bold text-amber-950">Βασιλιάς των Μυρμιδόνων • Ήρωας της Φθίας</p>
+          <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+            Ο μεγαλύτερος θησαυρός της Φθίας δεν είναι φτιαγμένος από χρυσό, αλλά είναι η ίδια η αθάνατη κληρονομιά του <strong>Αχιλλέα</strong>! 
+            Γιος του βασιλιά Πηλέα και της θαλάσσιας θεάς Θέτιδας, μεγάλωσε στα χώματα των Φαρσάλων, ήπιε νερό από τον ποταμό Απιδανό και οδήγησε τους γενναίους Μυρμιδόνες στην Τροία, κάνοντας το όνομα της πατρίδας μας ξακουστό σε ολόκληρο τον κόσμο.
+          </p>
+          <div class="p-3 rounded-xl bg-amber-500/20 border border-amber-700/40 text-xs sm:text-sm font-semibold text-amber-950">
+            ✨ Συγχαρητήρια και στις δύο ομάδες! Αναζητήστε τώρα το σφραγισμένο κιβώτιο του θησαυρού στον χώρο!
+          </div>
+        </div>
+      </div>
+
+      <button onclick="resetGame()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 hover:from-amber-600 hover:to-amber-500 text-white font-cinzel font-bold text-base sm:text-lg shadow-xl cursor-pointer transition">
+        ↻ Νέος Γύρος Παιχνιδιού
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1Α. 1η ΟΜΑΔΑ ΕΙΚΟΝΩΝ (ΟΙ 5 ΠΥΛΕΣ — ΜΕ ΛΕΖΑΝΤΑ-ΓΡΙΦΟ ΠΟΥ ΟΔΗΓΕΙ ΣΤΗ 2η ΟΜΑΔΑ)
+       ========================================================================== */
+    const GROUP1_SVGS = {
+      1: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E3A5F"/>
+            <stop offset="100%" stop-color="#4A7C9B"/>
+          </linearGradient>
+          <linearGradient id="water1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0284C7"/>
+            <stop offset="50%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#0369A1"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="220" fill="url(#sky1)"/>
+        <path d="M0 130 Q75 80 160 125 T300 110 L300 220 L0 220 Z" fill="#2D4A22"/>
+        <path d="M0 145 Q110 115 210 145 T300 135 L300 220 L0 220 Z" fill="#3F6212"/>
+        <g transform="translate(65, 65)">
+          <path d="M25 10 H45 L42 22 C56 30 58 58 44 72 H26 C12 58 14 30 28 22 Z" fill="#B45309" stroke="#FDE68A" stroke-width="2"/>
+          <path d="M26 22 C14 22 12 38 22 42 M44 22 C56 22 58 38 48 42" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <path d="M22 45 H48" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 3"/>
+        </g>
+        <path d="M105 135 C140 135, 130 165, 180 165 C230 165, 220 195, 300 190 L300 220 L70 220 C90 190, 85 155, 105 135 Z" fill="url(#water1)"/>
+        <path d="M115 152 Q150 148 175 162 T245 178" fill="none" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M105 182 Q155 175 195 192 T280 202" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="245" cy="45" r="22" fill="#FBBF24" opacity="0.9"/>
+      </svg>`,
+
+      2: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#291512"/>
+        <circle cx="150" cy="110" r="88" fill="#451A14" stroke="#D4AF37" stroke-width="3" stroke-dasharray="8 4"/>
+        <line x1="215" y1="25" x2="185" y2="200" stroke="#D97706" stroke-width="4"/>
+        <polygon points="215,15 207,38 223,38" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/>
+        <g transform="translate(135, 110)">
+          <path d="M-10 -15 L-35 -30 M-12 0 L-40 0 M-10 15 L-35 35" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M10 -15 L35 -30 M12 0 L40 0 M10 15 L35 35" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="0" cy="36" rx="18" ry="24" fill="#78350F" stroke="#FBBF24" stroke-width="2"/>
+          <ellipse cx="0" cy="4" rx="12" ry="15" fill="#92400E" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="0" cy="-22" r="13" fill="#78350F" stroke="#FBBF24" stroke-width="2"/>
+          <path d="M-6 -33 Q-15 -48 -24 -45 M6 -33 Q15 -48 24 -45" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-13 -22 C-13 -36 13 -36 13 -22" fill="#D4AF37"/>
+        </g>
+        <g transform="translate(95, 115)">
+          <circle cx="0" cy="0" r="36" fill="#991B1B" stroke="#FACC15" stroke-width="5"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="0,-14 4,-4 14,-4 6,3 9,13 0,7 -9,13 -6,3 -14,-4 -4,-4" fill="#FACC15"/>
+        </g>
+      </svg>`,
+
+      3: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="styxBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0F172A"/>
+            <stop offset="65%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#020617"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="220" fill="url(#styxBg)"/>
+        <circle cx="150" cy="85" r="65" fill="rgba(56, 189, 248, 0.14)" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <path d="M125 145 C125 100 135 72 150 72 C165 72 175 100 175 145 Z" fill="#0EA5E9" opacity="0.85"/>
+        <circle cx="150" cy="54" r="14" fill="#BAE6FD"/>
+        <path d="M137 48 L150 36 L163 48" fill="none" stroke="#FACC15" stroke-width="2.5"/>
+        <path d="M168 92 Q195 95 205 112" fill="none" stroke="#BAE6FD" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="205" cy="126" rx="8" ry="13" fill="#FDE68A" stroke="#F59E0B" stroke-width="1.5"/>
+        <path d="M0 145 Q75 130 150 145 T300 145 L300 220 L0 220 Z" fill="#0369A1"/>
+        <path d="M0 165 Q75 150 150 165 T300 165 L300 220 L0 220 Z" fill="#0C4A6E"/>
+        <circle cx="205" cy="142" r="16" fill="none" stroke="#7DD3FC" stroke-width="2"/>
+        <circle cx="205" cy="142" r="26" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="5 5"/>
+      </svg>`,
+
+      4: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dusk4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#31102F"/>
+            <stop offset="60%" stop-color="#9A3412"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="220" fill="url(#dusk4)"/>
+        <path d="M0 175 L80 115 L220 115 L300 185 L300 220 L0 220 Z" fill="#292524"/>
+        <g fill="#78716C" stroke="#1C1917" stroke-width="2.5">
+          <rect x="75" y="95" width="45" height="25" rx="3"/>
+          <rect x="120" y="95" width="55" height="25" rx="3"/>
+          <rect x="175" y="95" width="48" height="25" rx="3"/>
+          <rect x="65" y="120" width="52" height="28" rx="3"/>
+          <rect x="117" y="120" width="48" height="28" rx="3"/>
+          <rect x="165" y="120" width="65" height="28" rx="3"/>
+          <rect x="55" y="148" width="60" height="30" rx="3"/>
+          <rect x="115" y="148" width="65" height="30" rx="3"/>
+          <rect x="180" y="148" width="65" height="30" rx="3"/>
+        </g>
+        <rect x="90" y="75" width="22" height="20" fill="#57534E" stroke="#1C1917" stroke-width="2"/>
+        <rect x="138" y="75" width="24" height="20" fill="#57534E" stroke="#1C1917" stroke-width="2"/>
+        <rect x="188" y="75" width="22" height="20" fill="#57534E" stroke="#1C1917" stroke-width="2"/>
+      </svg>`,
+
+      5: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#1C1610"/>
+        <rect x="14" y="14" width="272" height="192" rx="12" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+        <line x1="65" y1="185" x2="235" y2="35" stroke="#E5E7EB" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="242,29 220,36 234,51" fill="#FACC15"/>
+        <line x1="85" y1="145" x2="115" y2="175" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+        <g transform="translate(150, 115)">
+          <path d="M-32 35 C-45 -10 -35 -48 -18 -52 C-10 -54 -12 -40 -20 -35 C-28 -28 -25 10 -15 25" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+          <path d="M32 35 C45 -10 35 -48 18 -52 C10 -54 12 -40 20 -35 C28 -28 25 10 15 25" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+          <rect x="-34" y="-42" width="68" height="7" rx="3" fill="#D97706"/>
+          <ellipse cx="0" cy="35" rx="34" ry="18" fill="#92400E" stroke="#FBBF24" stroke-width="2.5"/>
+          <line x1="-15" y1="-35" x2="-15" y2="35" stroke="#FEF08A" stroke-width="1.5"/>
+          <line x1="-5" y1="-35" x2="-5" y2="35" stroke="#FEF08A" stroke-width="1.5"/>
+          <line x1="5" y1="-35" x2="5" y2="35" stroke="#FEF08A" stroke-width="1.5"/>
+          <line x1="15" y1="-35" x2="15" y2="35" stroke="#FEF08A" stroke-width="1.5"/>
+        </g>
+      </svg>`
+    };
+
+    /* ==========================================================================
+       1Β. 2η ΟΜΑΔΑ ΕΙΚΟΝΩΝ (ΟΙ 5 ΚΡΥΨΩΝΕΣ — ΚΡΥΒΟΥΝ ΑΠΟ ΠΙΣΩ ΤΟΝ ΚΩΔΙΚΟ)
+       ========================================================================== */
+    const GROUP2_SVGS = {
+      1: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#0B2536"/>
+        <circle cx="150" cy="110" r="85" fill="#0F3A52" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M85 155 Q65 110 95 65 M215 155 Q235 110 205 65" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/>
+        <path d="M132 52 H168 L163 72 C188 86 190 135 166 162 H134 C110 135 112 86 137 72 Z" fill="#D97706" stroke="#FEF08A" stroke-width="2.5"/>
+        <path d="M136 72 C112 72 110 102 128 108 M164 72 C188 72 190 102 172 108" fill="none" stroke="#FEF08A" stroke-width="3"/>
+        <path d="M150 172 C145 182 145 188 150 188 C155 188 155 182 150 172 Z" fill="#38BDF8"/>
+        <path d="M126 168 C122 176 122 181 126 181 C130 181 130 176 126 168 Z" fill="#7DD3FC"/>
+        <path d="M174 168 C170 176 170 181 174 181 C178 181 178 176 174 168 Z" fill="#7DD3FC"/>
+      </svg>`,
+
+      2: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#1F1209"/>
+        <circle cx="150" cy="110" r="88" fill="#7F1D1D" stroke="#FACC15" stroke-width="6"/>
+        <circle cx="150" cy="110" r="70" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="150" cy="110" r="54" fill="#991B1B" stroke="#D97706" stroke-width="2"/>
+        <polygon points="158,52 126,112 150,112 138,168 176,104 150,104" fill="#FACC15" stroke="#FEF9C3" stroke-width="2"/>
+      </svg>`,
+
+      3: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#131B2E"/>
+        <polygon points="60,72 150,28 240,72" fill="#D4AF37" stroke="#FEF08A" stroke-width="2"/>
+        <rect x="68" y="72" width="164" height="10" fill="#B45309"/>
+        <g fill="#E7E5E4" stroke="#78716C" stroke-width="1.5">
+          <rect x="82" y="82" width="22" height="92"/>
+          <rect x="139" y="82" width="22" height="92"/>
+          <rect x="196" y="82" width="22" height="92"/>
+        </g>
+        <rect x="64" y="174" width="172" height="10" fill="#A8A29E"/>
+        <rect x="54" y="184" width="192" height="12" fill="#78716C"/>
+        <path d="M35 202 Q65 194 95 202 T155 202 T215 202 T265 202" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+
+      4: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#1C1917"/>
+        <circle cx="150" cy="110" r="84" fill="#D97706" stroke="#FDE047" stroke-width="4"/>
+        <circle cx="150" cy="110" r="72" fill="#B45309" stroke="#FEF08A" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M115 142 L122 108 L142 96 L158 72 L172 76 L166 94 L182 104 L186 142 H174 L170 116 L138 116 L130 142 Z" fill="#FEF08A"/>
+        <text x="150" y="62" text-anchor="middle" fill="#FEF08A" font-family="Cinzel, serif" font-weight="900" font-size="16" letter-spacing="4">Φ Α Ρ</text>
+      </svg>`,
+
+      5: `<svg viewBox="0 0 300 220" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="220" fill="#17120B"/>
+        <circle cx="150" cy="110" r="86" fill="rgba(250, 204, 21, 0.12)" stroke="#FACC15" stroke-width="2"/>
+        <polygon points="85,120 98,68 125,96 150,55 175,96 202,68 215,120" fill="#FACC15" stroke="#FEF9C3" stroke-width="2"/>
+        <rect x="85" y="120" width="130" height="16" rx="3" fill="#D97706" stroke="#FEF08A" stroke-width="1.5"/>
+        <circle cx="150" cy="102" r="8" fill="#DC2626" stroke="#FEF08A" stroke-width="1.5"/>
+        <circle cx="112" cy="164" r="12" fill="none" stroke="#FDE047" stroke-width="4"/>
+        <line x1="124" y1="164" x2="195" y2="164" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+        <line x1="178" y1="164" x2="178" y2="176" stroke="#FDE047" stroke-width="4"/>
+        <line x1="190" y1="164" x2="190" y2="176" stroke="#FDE047" stroke-width="4"/>
+      </svg>`,
+
+      achilles: `<svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FACC15" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#1A1510" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#heroGlow)"/>
+        <path d="M68 85 C75 20 185 20 195 95 C175 68 145 55 125 55 C95 55 80 72 68 85 Z" fill="#B91C1C" stroke="#FACC15" stroke-width="2.5"/>
+        <path d="M82 125 C82 72 178 72 178 125 L172 195 L142 212 V152 H134 V178 H126 V152 H118 V212 L88 195 Z" fill="#D4AF37" stroke="#FEF08A" stroke-width="2.5"/>
+        <polygon points="96,132 122,138 118,148 94,142" fill="#1C1917"/>
+        <polygon points="164,132 138,138 142,148 166,142" fill="#1C1917"/>
+        <path d="M92 115 H168" stroke="#78350F" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M55 215 Q35 170 50 130 M205 215 Q225 170 210 130" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
+      </svg>`
+    };
+
+    /* ==========================================================================
+       2. ΔΕΔΟΜΕΝΑ ΤΩΝ 5 ΣΤΑΘΜΩΝ (2 ΟΜΑΔΕΣ ΕΙΚΟΝΩΝ, ΛΕΖΑΝΤΕΣ, ΚΩΔΙΚΟΙ, ΓΡΙΦΟΙ)
+       ========================================================================== */
+    /* ==========================================================================
+       ΠΡΑΓΜΑΤΙΚΕΣ ΕΙΚΟΝΕΣ ΤΟΥ ΠΑΙΧΝΙΔΙΟΥ (από τον φάκελο «Fhthia Treasure»)
+       Αντικαθιστούν τα ενσωματωμένα SVG artwork. 1η ομάδα: 1α–1ε,
+       2η ομάδα: 2α–2ε. Χρησιμοποιούνται στην εκτύπωση και στον πίνακα οδηγού.
+       ========================================================================== */
+    const GAME_IMG_BASE = 'Fhthia Treasure/';
+    const GROUP1_IMAGES = {
+      1: `<img src="${GAME_IMG_BASE}1α.jpg" alt="Εικόνα 1.1: Ο Ποταμός Απιδανός" loading="lazy" class="w-full h-full object-cover">`,
+      2: `<img src="${GAME_IMG_BASE}1β.jpg" alt="Εικόνα 1.2: Το Μυρμήγκι Πολεμιστής" loading="lazy" class="w-full h-full object-cover">`,
+      3: `<img src="${GAME_IMG_BASE}1γ.jpg" alt="Εικόνα 1.3: Η Θέτιδα στα Κύματα" loading="lazy" class="w-full h-full object-cover">`,
+      4: `<img src="${GAME_IMG_BASE}1δ.jpg" alt="Εικόνα 1.4: Τα Κυκλώπεια Τείχη" loading="lazy" class="w-full h-full object-cover">`,
+      5: `<img src="${GAME_IMG_BASE}1ε.jpg" alt="Εικόνα 1.5: Η Λύρα και το Δόρυ" loading="lazy" class="w-full h-full object-cover">`
+    };
+    const GROUP2_IMAGES = {
+      1: `<img src="${GAME_IMG_BASE}2α.jpg" alt="Εικόνα 2.1: Η Δάφνινη Υδρία" loading="lazy" class="w-full h-full object-cover">`,
+      2: `<img src="${GAME_IMG_BASE}2β.jpg" alt="Εικόνα 2.2: Η Ασπίδα με τον Χρυσό Κεραυνό" loading="lazy" class="w-full h-full object-cover">`,
+      3: `<img src="${GAME_IMG_BASE}2γ.jpg" alt="Εικόνα 2.3: Ο Ναός με τους Τρεις Κίονες" loading="lazy" class="w-full h-full object-cover">`,
+      4: `<img src="${GAME_IMG_BASE}2δ.jpg" alt="Εικόνα 2.4: Το Νόμισμα της Φαρσάλου" loading="lazy" class="w-full h-full object-cover">`,
+      5: `<img src="${GAME_IMG_BASE}2ε.jpg" alt="Εικόνα 2.5: Το Βασιλικό Στέμμα και το Κλειδί" loading="lazy" class="w-full h-full object-cover">`
+    };
+
+    const STATIONS = {
+      1: {
+        id: 1,
+        name: "Ο Ποταμός Απιδανός",
+        group1Label: "Εικόνα 1.1: Ο Ποταμός Απιδανός",
+        group2Label: "Εικόνα 2.1: Η Δάφνινη Υδρία & οι 3 Σταγόνες",
+        imageRiddle: "«Δεν έχω πόδια, μα τρέχω ασταμάτητα μέσα από τον κάμπο των Φαρσάλων. Οι αρχαίοι με ζωγράφιζαν με μια στάμνα που ξεχειλίζει ζωή. Τρέξτε στην 1η Ομάδα Εικόνων και βρείτε το ποτάμι!»",
+        captionRiddle: "«Το νερό του ποταμού φυλάχτηκε μέσα σε ένα χρυσό αγγείο που στεφανώνεται από δάφνη και στάζει τρεις γαλάζιες σταγόνες. Βρείτε αυτή την εικόνα στη 2η Ομάδα Εικόνων για να πάρετε τον κωδικό!»",
+        boxCode: "ΥΔΩΡ",
+        knowledgeRiddle: "Βρήκατε τον ιερό ποταμό που ύμνησε ο Όμηρος! Βάλτε στη σωστή σειρά τα γράμματα <strong>Δ - Α - Π - Ι - Ν - Ο - Α - Σ</strong> για να αποκαλυφθεί το όνομά του και μετρήστε πόσα <strong>φωνήεντα</strong> έχει. Γράψτε τον αριθμό (ή το όνομα του ποταμού)!",
+        validAnswers: ["4", "ΤΕΣΣΕΡΑ", "ΑΠΙΔΑΝΟΣ"],
+        hint: "Ο ποταμός λέγεται ΑΠΙΔΑΝΟΣ. Μέτρησε τα φωνήεντα: Α - Ι - Α - Ο.",
+        eduTitle: "Ο Ιερός Ποταμός Απιδανός",
+        eduText: "Ο <strong>Απιδανός</strong> διασχίζει την πεδιάδα των Φαρσάλων από την αρχαιότητα. Οι αρχαίοι Φαρσάλιοι τιμούσαν στις πηγές του τις <strong>Νύμφες</strong> (τις θεότητες των νερών) για να χαρίζουν γονιμότητα στη γη της αρχαίας Φθίας."
+      },
+      2: {
+        id: 2,
+        name: "Οι Ατρόμητοι Μυρμιδόνες",
+        group1Label: "Εικόνα 1.2: Το Μυρμήγκι Πολεμιστής",
+        group2Label: "Εικόνα 2.2: Η Ασπίδα με τον Χρυσό Κεραυνό",
+        imageRiddle: "«Είμαστε μικροσκοπικά πλάσματα της γης, μα με το άγγιγμα του Δία γίναμε ο πιο πειθαρχημένος στρατός της αρχαίας Φθίας. Βρείτε στην 1η Ομάδα Εικόνων το έντομο που κρατά ασπίδα και δόρυ!»",
+        captionRiddle: "«Ο Δίας έστειλε το σημάδι του στον βασιλιά Αιακό! Αναζητήστε στη 2η Ομάδα Εικόνων τη στρογγυλή πολεμική ασπίδα που κρύβει στην καρδιά της έναν χρυσό κεραυνό!»",
+        boxCode: "ΑΣΠΙΣ",
+        knowledgeRiddle: "Ο βασιλιάς Αιακός ζήτησε από τον Δία να γεμίσει τη χώρα με ανθρώπους, κι εκείνος μεταμόρφωσε τα μυρμήγκια σε πολεμιστές! Αποκρυπτογραφήστε το όνομά τους (Α=1, Β=2, Γ=3...):<br><span class='inline-block mt-2 px-3 py-1 bg-amber-900/15 rounded font-mono font-bold text-lg tracking-wider'>12 - 20 - 17 - 12 - 9 - 4 - 15 - 13 - 5 - 18</span>",
+        validAnswers: ["ΜΥΡΜΙΔΟΝΕΣ"],
+        hint: "12=Μ, 20=Υ, 17=Ρ... Είναι το όνομα της πρώτης ομάδας!",
+        eduTitle: "Οι Θρυλικοί Μυρμιδόνες",
+        eduText: "Οι <strong>Μυρμιδόνες</strong> ήταν οι ατρόμητοι πολεμιστές της Φθίας (της περιοχής των Φαρσάλων). Ήταν ξακουστοί σε όλη την Ελλάδα για την απόλυτη ενότητα, την πειθαρχία και τη γενναιότητά τους στο πεδίο της μάχης."
+      },
+      3: {
+        id: 3,
+        name: "Η Θεά Θέτιδα & το Θετίδειο",
+        group1Label: "Εικόνα 1.3: Η Θέτιδα στα Κύματα",
+        group2Label: "Εικόνα 2.3: Ο Ναός με τους Τρεις Κίονες",
+        imageRiddle: "«Από τα βάθη του Αιγαίου βγήκε και κατοίκησε εδώ, στα χώματα των Φαρσάλων, όπου οι αρχαίοι τής έχτισαν ιερό ναό. Βρείτε στην 1η Ομάδα Εικόνων τη θαλάσσια θεά που κρατά ένα βρέφος πάνω από τα νερά!»",
+        captionRiddle: "«Οι αρχαίοι Φαρσάλιοι τίμησαν τη θεά χτίζοντας το Θετίδειο! Βρείτε στη 2η Ομάδα Εικόνων τον αρχαίο ναό με τους τρεις λευκούς κίονες που στέκεται πάνω από τα κύματα!»",
+        boxCode: "ΣΤΥΓΑ",
+        knowledgeRiddle: "Η θεά <strong>Θέτιδα</strong>, που λατρευόταν στο αρχαίο Θετίδειο των Φαρσάλων, βούτηξε τον γιο της στα μαγικά νερά της Στύγας για να τον κάνει άτρωτο. Όμως ένα σημείο έμεινε στεγνό. Συμπληρώστε τη λέξη (6 γράμματα):<br><span class='inline-block mt-2 px-4 py-1 bg-amber-900/15 rounded font-mono font-bold text-xl tracking-widest'>_ Τ Ε _ _ Α</span>",
+        validAnswers: ["ΦΤΕΡΝΑ", "ΠΤΕΡΝΑ"],
+        hint: "Το σημείο του ποδιού απ' όπου τον κρατούσε η μητέρα του (Φ _ Ε Ρ _ Α).",
+        eduTitle: "Η Θέτιδα και το Αρχαίο Θετίδειο",
+        eduText: "Η <strong>φτέρνα</strong> έμεινε το μοναδικό τρωτό σημείο του ήρωα. Ανάμεσα στα Φάρσαλα και τη Λάρισα βρισκόταν στην αρχαιότητα το περίφημο <strong>Θετίδειο</strong>, το ιερό τέμενος (χώρος λατρείας) της μητέρας του!"
+      },
+      4: {
+        id: 4,
+        name: "Η Ακρόπολη & η Ιστορία",
+        group1Label: "Εικόνα 1.4: Τα Κυκλώπεια Τείχη",
+        group2Label: "Εικόνα 2.4: Το Νόμισμα της Φαρσάλου (Φ-Α-Ρ)",
+        imageRiddle: "«Στέκομαι ψηλά στον λόφο του Προφήτη Ηλία εδώ και 2.500 χρόνια. Οι τεράστιοι πελεκητοί ογκόλιθοί μου φύλαγαν την αρχαία πόλη. Βρείτε στην 1η Ομάδα Εικόνων τα αρχαία τείχη!»",
+        captionRiddle: "«Η σπουδαία αυτή πόλη έκοψε το δικό της νόμισμα με το περήφανο άλογο της Θεσσαλίας και τα γράμματα Φ-Α-Ρ! Αναζητήστε το χρυσό νόμισμα στη 2η Ομάδα Εικόνων!»",
+        boxCode: "ΤΕΙΧΟΣ",
+        knowledgeRiddle: "Βάλτε τα 3 ιστορικά γεγονότα των Φαρσάλων στη <strong>σωστή χρονολογική σειρά</strong> (από το παλαιότερο στο νεότερο), γράφοντας μόνο τα 3 γράμματα στη σειρά (π.χ. ΑΒΓ):<br><div class='text-left text-xs sm:text-sm mt-2 space-y-1 bg-amber-950/10 p-2.5 rounded-lg'><div><strong>[Α]</strong> Η μάχη Καίσαρα και Πομπήιου στην πεδιάδα των Φαρσάλων (48 π.Χ.)</div><div><strong>[Β]</strong> Το χτίσιμο των τειχών της αρχαίας ακρόπολης στον λόφο (5ος αι. π.Χ.)</div><div><strong>[Γ]</strong> Η μεγάλη μάχη των Φαρσάλων το 1897 μ.Χ.</div></div>",
+        validAnswers: ["ΒΑΓ"],
+        hint: "Πρώτα χτίστηκε η αρχαία ακρόπολη (Β), μετά έγινε η μάχη του 48 π.Χ. (Α) και τέλος του 1897 (Γ).",
+        eduTitle: "Σταυροδρόμι Μεγάλων Ιστορικών Στιγμών",
+        eduText: "Από τα κυκλώπεια τείχη της αρχαίας ακρόπολης (5ος αι. π.Χ.) έως τη μάχη Καίσαρα–Πομπήιου (48 π.Χ.) και τη μάχη του 1897, η στρατηγική θέση των Φαρσάλων τα έκανε σταυροδρόμι της ιστορίας."
+      },
+      5: {
+        id: 5,
+        name: "Ο Θησαυρός της Φθίας (Τελικός)",
+        group1Label: "Εικόνα 1.5: Η Λύρα και το Δόρυ",
+        group2Label: "Εικόνα 2.5: Το Βασιλικό Στέμμα & το Κλειδί",
+        imageRiddle: "«Όλα τα νήματα οδηγούν στον έναν! Η μητέρα του τον έκρυψε στο νησί της Σκύρου ντυμένο με γυναικεία ρούχα για να μη φύγει στον πόλεμο, μα εκείνος προδόθηκε όταν άρπαξε το σπαθί! Βρείτε στην 1η Ομάδα Εικόνων τη λύρα και το δόρυ!»",
+        captionRiddle: "«Ο ήρωας φανέρωσε τη βασιλική του καταγωγή! Βρείτε στη 2η Ομάδα Εικόνων το χρυσό στέμμα με το κόκκινο πετράδι και το κλειδί του θησαυρού — πίσω του κρύβεται η τελευταία λέξη!»",
+        boxCode: "ΦΘΙΑ",
+        knowledgeRiddle: "",
+        validAnswers: [],
+        hint: "",
+        eduTitle: "Ο Αχιλλέας της Φθίας!",
+        eduText: ""
+      }
+    };
+
+    const GREEK_ALPHABET = [
+      'Α', 'Β', 'Γ', 'Δ', 'Ε', 'Ζ', 'Η', 'Θ',
+      'Ι', 'Κ', 'Λ', 'Μ', 'Ν', 'Ξ', 'Ο', 'Π',
+      'Ρ', 'Σ', 'Τ', 'Υ', 'Φ', 'Χ', 'Ψ', 'Ω'
+    ];
+    const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+    /* ==========================================================================
+       3. ΚΑΤΑΣΤΑΣΗ ΠΑΙΧΝΙΔΙΟΥ (STATE MACHINE)
+       ========================================================================== */
+    const INITIAL_STATE = {
+      screen: 'INTRO',
+      introInput: '',
+      introSolved: false,
+      firstPickerTeam: null,
+      soundEnabled: true,
+      priorityTeam: null,
+      winner: null,
+      teams: {
+        myrmidons: {
+          id: 'myrmidons',
+          name: 'ΜΥΡΜΙΔΟΝΕΣ',
+          route: [1, 2, 3, 4, 5],
+          stepIndex: 0,
+          phase: 'FIND_IMAGE',
+          currentInput: '',
+          errorMsg: '',
+          showHint: false
+        },
+        achaeans: {
+          id: 'achaeans',
+          name: 'ΑΧΑΙΟΙ',
+          route: [4, 3, 2, 1, 5],
+          stepIndex: 0,
+          phase: 'FIND_IMAGE',
+          currentInput: '',
+          errorMsg: '',
+          showHint: false
+        }
+      }
+    };
+
+    let gameState = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+    /* ==========================================================================
+       4. ΒΟΗΘΗΤΙΚΕΣ ΣΥΝΑΡΤΗΣΕΙΣ
+       ========================================================================== */
+    function normalizeGreek(str) {
+      return (str || '')
+        .toString()
+        .trim()
+        .toUpperCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/Σ$/g, 'Σ')
+        .replace(/ς/g, 'Σ');
+    }
+
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        if (type === 'keypress') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'horn') {
+          [220, 277.18, 329.63, 440].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.08, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + 0.55);
+          });
+        } else if (type === 'correct') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.35);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'victory') {
+          [392, 523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.75);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.75);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      document.getElementById('sound-icon').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = gameState.soundEnabled ? 'Ήχος: Ενεργός' : 'Ήχος: Κλειστός';
+    }
+
+    function shakeElement(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove('animate-shake');
+      void el.offsetWidth;
+      el.classList.add('animate-shake');
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ==========================================================================
+       5. ΛΟΓΙΚΗ ΚΥΡΙΟΥ ΠΑΙΧΝΙΔΙΟΥ
+       ========================================================================== */
+    function pressTeamKey(teamId, ch) {
+      if (gameState.priorityTeam && gameState.priorityTeam !== teamId) return;
+      const team = gameState.teams[teamId];
+      if (team.phase === 'EDU_CARD') return;
+      if (team.currentInput.length < 14) {
+        team.currentInput += ch;
+        team.errorMsg = '';
+        playSound('keypress');
+        renderTeamPanel(teamId);
+      }
+    }
+
+    function backspaceTeamKey(teamId) {
+      if (gameState.priorityTeam && gameState.priorityTeam !== teamId) return;
+      const team = gameState.teams[teamId];
+      team.currentInput = team.currentInput.slice(0, -1);
+      team.errorMsg = '';
+      playSound('keypress');
+      renderTeamPanel(teamId);
+    }
+
+    function clearTeamKey(teamId) {
+      if (gameState.priorityTeam && gameState.priorityTeam !== teamId) return;
+      const team = gameState.teams[teamId];
+      team.currentInput = '';
+      team.errorMsg = '';
+      playSound('keypress');
+      renderTeamPanel(teamId);
+    }
+
+    function submitTeamInput(teamId) {
+      if (gameState.priorityTeam && gameState.priorityTeam !== teamId) return;
+      const team = gameState.teams[teamId];
+      const stationId = team.route[team.stepIndex];
+      const station = STATIONS[stationId];
+      const cleaned = normalizeGreek(team.currentInput);
+
+      if (!cleaned) {
+        team.errorMsg = 'Πατήστε πρώτα τα γράμματα στο πληκτρολόγιο!';
+        playSound('wrong');
+        renderTeamPanel(teamId);
+        return;
+      }
+
+      if (team.phase === 'FIND_IMAGE') {
+        if (cleaned === normalizeGreek(station.boxCode)) {
+          team.currentInput = '';
+          team.errorMsg = '';
+          team.showHint = false;
+
+          if (stationId === 5) {
+            gameState.winner = teamId;
+            gameState.priorityTeam = null;
+            playSound('victory');
+            renderAll();
+            showVictoryScreen(team.name);
+            return;
+          }
+
+          gameState.priorityTeam = teamId;
+          team.phase = 'SOLVE_RIDDLE';
+          playSound('horn');
+          renderAll();
+        } else {
+          team.errorMsg = '❌ Λάθος κωδικός! Διαβάστε ξανά τη λεζάντα της 1ης εικόνας και κοιτάξτε πίσω από τη σωστή εικόνα της 2ης Ομάδας.';
+          playSound('wrong');
+          renderTeamPanel(teamId);
+          shakeElement(`panel-${teamId}`);
+        }
+      } else if (team.phase === 'SOLVE_RIDDLE') {
+        const isCorrect = station.validAnswers.some(ans => normalizeGreek(ans) === cleaned);
+        if (isCorrect) {
+          team.phase = 'EDU_CARD';
+          team.currentInput = '';
+          team.errorMsg = '';
+          team.showHint = false;
+          playSound('correct');
+          renderAll();
+        } else {
+          team.errorMsg = '❌ Δεν είναι αυτή η απάντηση. Δοκιμάστε ξανά!';
+          playSound('wrong');
+          renderTeamPanel(teamId);
+          shakeElement(`panel-${teamId}`);
+        }
+      }
+    }
+
+    function toggleTeamHint(teamId) {
+      const team = gameState.teams[teamId];
+      team.showHint = !team.showHint;
+      renderTeamPanel(teamId);
+    }
+
+    function advanceTeamStep(teamId) {
+      const team = gameState.teams[teamId];
+      team.stepIndex += 1;
+      team.phase = 'FIND_IMAGE';
+      team.currentInput = '';
+      team.errorMsg = '';
+      team.showHint = false;
+
+      if (gameState.priorityTeam === teamId) {
+        gameState.priorityTeam = null;
+      }
+      playSound('keypress');
+      renderAll();
+    }
+
+    function renderVirtualKeyboard(teamId) {
+      const lettersHtml = GREEK_ALPHABET.map(letter => `
+        <button type="button" onclick="pressTeamKey('${teamId}', '${letter}')"
+          class="h-9 sm:h-10 rounded-lg bg-stone-800 hover:bg-amber-600 active:scale-95 text-amber-100 hover:text-black font-cinzel font-bold text-sm sm:text-base border border-amber-500/30 shadow transition cursor-pointer">
+          ${letter}
+        </button>
+      `).join('');
+
+      const digitsHtml = DIGITS.map(d => `
+        <button type="button" onclick="pressTeamKey('${teamId}', '${d}')"
+          class="h-8 sm:h-9 rounded-lg bg-stone-900 hover:bg-amber-500 active:scale-95 text-amber-300 hover:text-black font-mono font-bold text-sm border border-amber-500/25 transition cursor-pointer">
+          ${d}
+        </button>
+      `).join('');
+
+      return `
+        <div class="space-y-1.5 select-none">
+          <div class="grid grid-cols-8 gap-1">${lettersHtml}</div>
+          <div class="grid grid-cols-10 gap-1">${digitsHtml}</div>
+          <div class="grid grid-cols-12 gap-1.5 pt-1">
+            <button type="button" onclick="backspaceTeamKey('${teamId}')" class="col-span-3 py-2 rounded-xl bg-stone-700 hover:bg-stone-600 text-amber-200 font-bold text-xs sm:text-sm cursor-pointer">⌫ Σβήσιμο</button>
+            <button type="button" onclick="clearTeamKey('${teamId}')" class="col-span-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-200 font-bold text-xs sm:text-sm cursor-pointer">✕ Άδειασμα</button>
+            <button type="button" onclick="submitTeamInput('${teamId}')" class="col-span-6 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-cinzel font-black text-xs sm:text-sm tracking-wider shadow-lg cursor-pointer">✓ ΕΠΙΒΕΒΑΙΩΣΗ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeamPanel(teamId) {
+      const team = gameState.teams[teamId];
+      const panelEl = document.getElementById(`panel-${teamId}`);
+      const progressEl = document.getElementById(`progress-${teamId}`);
+      const contentEl = document.getElementById(`content-${teamId}`);
+
+      const isLockedOut = gameState.priorityTeam !== null && gameState.priorityTeam !== teamId;
+      const hasPriority = gameState.priorityTeam === teamId;
+
+      if (hasPriority) {
+        panelEl.classList.add('priority-active');
+      } else {
+        panelEl.classList.remove('priority-active');
+      }
+
+      let starsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        if (i < team.stepIndex) {
+          starsHtml += `<span class="w-7 h-7 rounded-full bg-amber-400 text-black font-bold text-xs flex items-center justify-center shadow">★</span>`;
+        } else if (i === team.stepIndex) {
+          starsHtml += `<span class="w-7 h-7 rounded-full bg-amber-500/30 border-2 border-amber-400 text-amber-300 font-bold text-xs flex items-center justify-center animate-pulse">✦</span>`;
+        } else {
+          starsHtml += `<span class="w-7 h-7 rounded-full bg-stone-900/80 border border-stone-700 text-stone-500 text-xs flex items-center justify-center">✦</span>`;
+        }
+      }
+      progressEl.innerHTML = starsHtml;
+
+      if (isLockedOut) {
+        const activeTeamName = gameState.teams[gameState.priorityTeam].name;
+        contentEl.innerHTML = `
+          <div class="my-auto py-10 px-4 text-center space-y-4 rounded-2xl bg-black/45 border border-amber-500/25">
+            <div class="text-5xl animate-bounce">⏳</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-cinzel font-bold text-xs uppercase tracking-wider">
+              Οθόνη Κλειδωμένη από Προτεραιότητα
+            </div>
+            <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-stone-200">
+              Οι <span class="text-amber-400">${activeTeamName}</span> πρόλαβαν πρώτοι!
+            </h3>
+            <p class="text-sm text-stone-400 max-w-md mx-auto leading-relaxed">
+              Αυτή τη στιγμή οι <strong>${activeTeamName}</strong> λύνουν τον γρίφο του σταθμού τους. Ετοιμάστε τον δικό σας κωδικό από τη 2η Ομάδα Εικόνων — μόλις ολοκληρώσουν, η οθόνη θα ξεκλειδώσει αμέσως!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const stationId = team.route[team.stepIndex];
+      const station = STATIONS[stationId];
+      const isFinalStation = stationId === 5;
+
+      const chars = team.currentInput.split('');
+      const tilesHtml = chars.length === 0
+        ? `<span class="text-stone-500 text-xs italic">Πατήστε τα γράμματα παρακάτω...</span>`
+        : chars.map(ch => `
+            <span class="w-9 h-10 rounded-lg bg-gradient-to-b from-amber-200 to-amber-400 text-stone-950 font-cinzel font-black text-lg flex items-center justify-center shadow border border-amber-100">
+              ${escapeHtml(ch)}
+            </span>
+          `).join('');
+
+      if (team.phase === 'FIND_IMAGE') {
+        contentEl.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full ${isFinalStation ? 'bg-yellow-400 text-black font-black animate-pulse' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold'} font-cinzel text-xs uppercase tracking-wider">
+                ${isFinalStation ? '🏆 ΤΕΛΙΚΗ ΑΠΟΣΤΟΛΗ ΘΗΣΑΥΡΟΥ' : `🔍 Αποστολή ${team.stepIndex + 1}η • Βρείτε 1η Εικόνα → Λεζάντα → 2η Εικόνα`}
+              </span>
+            </div>
+
+            <div class="parchment-card rounded-2xl p-4 sm:p-5 space-y-2">
+              <div class="text-xs font-cinzel font-bold uppercase tracking-wider text-amber-900">
+                1ο Βήμα: Αίνιγμα του Μαντείου (Οδηγεί στην 1η Ομάδα Εικόνων):
+              </div>
+              <p class="font-playfair text-base sm:text-lg text-stone-900 leading-relaxed font-semibold">
+                ${station.imageRiddle}
+              </p>
+              <div class="pt-2 border-t border-amber-800/25 text-xs font-semibold text-amber-950">
+                📜 <strong>2ο Βήμα:</strong> Διαβάστε τη <strong>λεζάντα</strong> κάτω από αυτή την εικόνα — θα σας οδηγήσει στη <strong>2η Ομάδα Εικόνων</strong>, όπου κρύβεται από πίσω ο κωδικός!
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-stone-950/85 border border-amber-500/35 p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-bold text-amber-300">
+                  🔑 Πληκτρολογήστε τον Κωδικό (από την 2η Ομάδα Εικόνων):
+                </span>
+              </div>
+
+              <div class="min-h-[46px] px-3 py-1.5 rounded-xl bg-black/80 border border-amber-500/50 flex flex-wrap items-center justify-center gap-1.5">
+                ${tilesHtml}
+              </div>
+
+              ${team.errorMsg ? `<div class="text-xs sm:text-sm font-bold text-red-400 bg-red-950/70 px-3 py-1.5 rounded-lg border border-red-500/40 text-center">${team.errorMsg}</div>` : ''}
+
+              ${renderVirtualKeyboard(teamId)}
+            </div>
+          </div>
+        `;
+      } else if (team.phase === 'SOLVE_RIDDLE') {
+        contentEl.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-yellow-400 text-black font-cinzel font-black text-xs uppercase tracking-wider shadow">
+                ⚡ ΕΧΕΤΕ ΠΡΟΤΕΡΑΙΟΤΗΤΑ! Λύστε τον Γρίφο
+              </span>
+              <button type="button" onclick="toggleTeamHint('${teamId}')" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-400/40 text-amber-300 text-xs font-semibold cursor-pointer">
+                💡 Βοήθεια
+              </button>
+            </div>
+
+            <div class="parchment-card rounded-2xl p-4 sm:p-5 space-y-2">
+              <div class="text-xs font-cinzel font-bold uppercase tracking-wider text-red-900">
+                Γρίφος Γνώσης • ${station.name}
+              </div>
+              <div class="text-sm sm:text-base text-stone-900 leading-relaxed">
+                ${station.knowledgeRiddle}
+              </div>
+              ${team.showHint ? `<div class="mt-2 p-2.5 rounded-lg bg-amber-900/15 border border-amber-800/30 text-xs font-semibold text-amber-950">💡 <strong>Υπόδειξη:</strong> ${station.hint}</div>` : ''}
+            </div>
+
+            <div class="rounded-2xl bg-stone-950/90 border-2 border-yellow-400/60 p-3.5 sm:p-4 space-y-3">
+              <div class="text-xs sm:text-sm font-bold text-yellow-300">
+                ✍️ Γράψτε την απάντηση του γρίφου:
+              </div>
+
+              <div class="min-h-[46px] px-3 py-1.5 rounded-xl bg-black/80 border border-yellow-400/60 flex flex-wrap items-center justify-center gap-1.5">
+                ${tilesHtml}
+              </div>
+
+              ${team.errorMsg ? `<div class="text-xs sm:text-sm font-bold text-red-400 bg-red-950/70 px-3 py-1.5 rounded-lg border border-red-500/40 text-center">${team.errorMsg}</div>` : ''}
+
+              ${renderVirtualKeyboard(teamId)}
+            </div>
+          </div>
+        `;
+      } else if (team.phase === 'EDU_CARD') {
+        contentEl.innerHTML = `
+          <div class="my-auto space-y-5">
+            <div class="parchment-card rounded-2xl p-5 sm:p-6 border-2 border-emerald-600 space-y-3">
+              <div class="inline-block px-3 py-1 rounded-full bg-emerald-800 text-emerald-100 font-cinzel font-bold text-xs uppercase tracking-wider">
+                ✓ Σωστή Απάντηση! Κάρτα Γνώσης
+              </div>
+              <h3 class="font-cinzel text-xl sm:text-2xl font-black text-amber-950">
+                ${station.eduTitle}
+              </h3>
+              <p class="text-sm sm:text-base text-stone-900 leading-relaxed">
+                ${station.eduText}
+              </p>
+            </div>
+
+            <button type="button" onclick="advanceTeamStep('${teamId}')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-400 text-white font-cinzel font-black text-base sm:text-lg tracking-wider shadow-xl cursor-pointer transition transform hover:scale-[1.01]">
+              ➡️ ΕΠΟΜΕΝΗ ΑΠΟΣΤΟΛΗ
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    /* ==========================================================================
+       6. ΕΝΑΛΛΑΓΗ ΣΕΛΙΔΩΝ (INTRO vs ΚΥΡΙΑ ΑΡΕΝΑ)
+       ========================================================================== */
+    function renderAll() {
+      const pageIntro = document.getElementById('page-intro');
+      const pageGame = document.getElementById('page-game');
+
+      if (gameState.screen === 'INTRO') {
+        pageIntro.classList.remove('hidden');
+        pageIntro.classList.add('flex');
+        pageGame.classList.add('hidden');
+        pageGame.classList.remove('grid');
+        renderIntroScreen();
+      } else {
+        pageIntro.classList.add('hidden');
+        pageIntro.classList.remove('flex');
+        pageGame.classList.remove('hidden');
+        pageGame.classList.add('grid');
+        renderTeamPanel('myrmidons');
+        renderTeamPanel('achaeans');
+      }
+    }
+
+    /* ==========================================================================
+       7. ΛΟΓΙΚΗ & RENDER ΣΕΛΙΔΑΣ 1 (ΟΔΗΓΙΕΣ & 1ος ΓΡΙΦΟΣ ΕΠΙΛΟΓΗΣ ΟΜΑΔΑΣ)
+       ========================================================================== */
+    function renderIntroScreen() {
+      const tilesEl = document.getElementById('intro-tiles');
+      const kbEl = document.getElementById('intro-keyboard');
+      const choicePanel = document.getElementById('team-choice-panel');
+      const chars = gameState.introInput.split('');
+
+      if (chars.length === 0) {
+        tilesEl.innerHTML = `<span class="text-stone-500 text-xs sm:text-sm italic">Πατήστε τα γράμματα παρακάτω...</span>`;
+      } else {
+        tilesEl.innerHTML = chars.map(ch => `
+          <span class="w-10 h-11 rounded-lg bg-gradient-to-b from-amber-200 to-amber-400 text-stone-950 font-cinzel font-black text-xl flex items-center justify-center shadow-md border border-amber-100">
+            ${ch}
+          </span>
+        `).join('');
+      }
+
+      if (gameState.introSolved) {
+        kbEl.classList.add('hidden');
+        choicePanel.classList.remove('hidden');
+      } else {
+        kbEl.classList.remove('hidden');
+        choicePanel.classList.add('hidden');
+        const lettersHtml = GREEK_ALPHABET.map(letter => `
+          <button type="button" onclick="pressIntroKey('${letter}')"
+            class="h-10 rounded-lg bg-stone-800 hover:bg-amber-600 active:scale-95 text-amber-100 hover:text-black font-cinzel font-bold text-base border border-amber-500/30 shadow transition cursor-pointer">
+            ${letter}
+          </button>
+        `).join('');
+
+        kbEl.innerHTML = `
+          <div class="grid grid-cols-8 gap-1.5">${lettersHtml}</div>
+          <div class="grid grid-cols-12 gap-2 pt-1">
+            <button type="button" onclick="backspaceIntroKey()" class="col-span-3 py-2.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-amber-200 font-bold text-sm cursor-pointer">⌫ Σβήσιμο</button>
+            <button type="button" onclick="clearIntroKey()" class="col-span-3 py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-200 font-bold text-sm cursor-pointer">✕ Άδειασμα</button>
+            <button type="button" onclick="submitIntroRiddle()" class="col-span-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-cinzel font-black text-sm tracking-wider shadow-lg cursor-pointer">✓ ΕΛΕΓΧΟΣ ΑΠΑΝΤΗΣΗΣ</button>
+          </div>
+        `;
+      }
+    }
+
+    function pressIntroKey(ch) {
+      if (gameState.introSolved) return;
+      if (gameState.introInput.length < 10) {
+        gameState.introInput += ch;
+        document.getElementById('intro-error').classList.add('hidden');
+        playSound('keypress');
+        renderIntroScreen();
+      }
+    }
+
+    function backspaceIntroKey() {
+      if (gameState.introSolved) return;
+      gameState.introInput = gameState.introInput.slice(0, -1);
+      playSound('keypress');
+      renderIntroScreen();
+    }
+
+    function clearIntroKey() {
+      if (gameState.introSolved) return;
+      gameState.introInput = '';
+      document.getElementById('intro-error').classList.add('hidden');
+      playSound('keypress');
+      renderIntroScreen();
+    }
+
+    function submitIntroRiddle() {
+      const ans = normalizeGreek(gameState.introInput);
+      const errEl = document.getElementById('intro-error');
+      if (ans === 'ΦΘΙΑ') {
+        gameState.introSolved = true;
+        errEl.classList.add('hidden');
+        playSound('correct');
+        renderIntroScreen();
+      } else {
+        playSound('wrong');
+        errEl.textContent = '❌ Όχι ακριβώς! Έχει 4 γράμματα και τελειώνει σε Α.';
+        errEl.classList.remove('hidden');
+        shakeElement('intro-riddle-box');
+      }
+    }
+
+    function selectFirstTeam(chosenTeamId) {
+      gameState.firstPickerTeam = chosenTeamId;
+      gameState.screen = 'GAME';
+      playSound('horn');
+      renderAll();
+    }
+
+    /* ==========================================================================
+       8. ΟΘΟΝΗ ΝΙΚΗΣ & ΚΟΜΦΕΤΙ (FINALE)
+       ========================================================================== */
+    let confettiAnimId = null;
+
+    function showVictoryScreen(winnerName) {
+      document.getElementById('winner-team-name').textContent = winnerName;
+      document.getElementById('achilles-finale-art').innerHTML = GROUP2_SVGS.achilles;
+      const overlay = document.getElementById('victory-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      startConfetti();
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FACC15', '#D4AF37', '#EF4444', '#38BDF8', '#FEF08A', '#10B981'];
+      const pieces = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: (Math.random() - 0.5) * 2,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 8
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          if (p.y > canvas.height) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      draw();
+    }
+
+    /* ==========================================================================
+       9. MODALS (ΕΚΤΥΠΩΣΗ 10 ΕΙΚΟΝΩΝ & ΠΛΗΡΗΣ ΟΔΗΓΟΣ ΣΥΝΤΟΝΙΣΤΗ)
+       ========================================================================== */
+    function openPrintModal() {
+      const container = document.getElementById('print-area');
+      let html = `
+        <div class="p-4 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-200 text-sm no-print">
+          <strong>Οδηγίες Τοποθέτησης:</strong> Παρακάτω υπάρχουν <strong>10 εικόνες</strong> χωρισμένες σε <strong>2 Ομάδες</strong>. 
+          Εκτυπώστε τις σελίδες: οι <strong>5 εικόνες της 1ης Ομάδας</strong> μπαίνουν εμφανείς με τη λεζάντα τους από κάτω, ενώ οι <strong>5 εικόνες της 2ης Ομάδας</strong> έχουν κολλημένο τον κωδικό από πίσω τους!
+        </div>
+      `;
+
+      // ΕΝΟΤΗΤΑ Α: ΟΙ 5 ΕΙΚΟΝΕΣ ΤΗΣ 1ης ΟΜΑΔΑΣ (ΜΕ ΛΕΖΑΝΤΑ-ΓΡΙΦΟ)
+      html += `<h4 class="font-cinzel text-xl font-black text-amber-300 border-b border-amber-500/40 pb-2 no-print">🏛️ 1η ΟΜΑΔΑ ΕΙΚΟΝΩΝ (Οι 5 Πύλες με Λεζάντα-Γρίφο)</h4>`;
+      for (let i = 1; i <= 5; i++) {
+        const st = STATIONS[i];
+        html += `
+          <div class="print-page bg-white text-black rounded-2xl p-6 shadow-lg flex flex-col items-center text-center border-4 border-amber-700 max-w-2xl mx-auto">
+            <div class="text-xs font-cinzel font-bold tracking-widest uppercase text-amber-900 mb-2">
+              Ο ΘΗΣΑΥΡΟΣ ΤΗΣ ΦΘΙΑΣ • 1η ΟΜΑΔΑ ΕΙΚΟΝΩΝ
+            </div>
+            <div class="w-full max-w-lg h-64 rounded-xl overflow-hidden border-2 border-stone-800 shadow">
+              ${GROUP1_IMAGES[i]}
+            </div>
+            <div class="mt-4 w-full max-w-lg p-4 rounded-xl bg-amber-50 border-2 border-amber-800 text-left">
+              <div class="text-xs font-cinzel font-black uppercase tracking-wider text-amber-900 mb-1">
+                📜 Λεζάντα — Επόμενο Βήμα (Αναζητήστε στη 2η Ομάδα Εικόνων):
+              </div>
+              <p class="font-playfair text-base font-bold text-stone-900 leading-relaxed">
+                ${st.captionRiddle}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      // ΕΝΟΤΗΤΑ Β: ΟΙ 5 ΕΙΚΟΝΕΣ ΤΗΣ 2ης ΟΜΑΔΑΣ (ΜΕ ΚΩΔΙΚΟ ΑΠΟ ΠΙΣΩ)
+      html += `<h4 class="font-cinzel text-xl font-black text-cyan-300 border-b border-cyan-500/40 pb-2 pt-4 no-print">🔑 2η ΟΜΑΔΑ ΕΙΚΟΝΩΝ (Οι 5 Κρυψώνες με τον Κωδικό από Πίσω)</h4>`;
+      for (let i = 1; i <= 5; i++) {
+        const st = STATIONS[i];
+        html += `
+          <div class="print-page bg-white text-black rounded-2xl p-6 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-4 border-cyan-800">
+            <div class="md:col-span-7 flex flex-col items-center text-center border-2 border-stone-800 rounded-xl p-4 bg-stone-50">
+              <div class="text-xs font-cinzel font-bold tracking-widest uppercase text-cyan-900 mb-2">
+                Ο ΘΗΣΑΥΡΟΣ ΤΗΣ ΦΘΙΑΣ • 2η ΟΜΑΔΑ ΕΙΚΟΝΩΝ
+              </div>
+              <div class="w-full max-w-md h-60 rounded-lg overflow-hidden border border-stone-400">
+                ${GROUP2_IMAGES[i]}
+              </div>
+              <div class="mt-2 text-xs text-stone-600 italic">
+                Κοιτάξτε πίσω από αυτή την εικόνα για τον μυστικό κωδικό!
+              </div>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col items-center justify-center text-center border-2 border-dashed border-cyan-800 rounded-xl p-6 bg-cyan-50">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">
+                ΚΟΛΛΗΣΤΕ ΑΥΤΟ ΠΙΣΩ ΑΠΟ ΤΗΝ ΕΙΚΟΝΑ
+              </span>
+              <span class="text-xs text-stone-500 mb-3">(${st.group2Label})</span>
+              <div class="px-6 py-4 rounded-xl bg-white border-4 border-stone-900 font-cinzel font-black text-4xl tracking-widest text-stone-950 shadow">
+                ${st.boxCode}
+              </div>
+              <span class="text-xs text-stone-600 mt-3">
+                Πληκτρολογήστε αυτόν τον κωδικό στην οθόνη!
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      document.getElementById('modal-print').classList.remove('hidden');
+    }
+
+    function openGuideModal() {
+      const tbody = document.getElementById('guide-table-body');
+      let rows = '';
+      for (let i = 1; i <= 5; i++) {
+        const st = STATIONS[i];
+        const answerText = i === 5
+          ? 'Τελικό Φινάλε (Αποκάλυψη Αχιλλέα)'
+          : st.validAnswers.join(' ή ');
+        rows += `
+          <tr class="hover:bg-stone-800/60 align-top">
+            <td class="p-3 border border-amber-500/30 font-bold text-amber-300">
+              Σταθμός ${i}<br>
+              <span class="text-xs font-normal text-stone-300">${st.name}</span>
+            </td>
+            <td class="p-3 border border-amber-500/30">
+              <div class="w-24 h-16 rounded overflow-hidden border border-amber-500/40 mb-1.5">${GROUP1_IMAGES[i]}</div>
+              <div class="font-semibold text-amber-100 text-xs">${st.group1Label}</div>
+            </td>
+            <td class="p-3 border border-amber-500/30 text-xs text-amber-100/90 italic leading-relaxed max-w-xs">
+              ${st.captionRiddle}
+            </td>
+            <td class="p-3 border border-amber-500/30 bg-cyan-950/25">
+              <div class="w-24 h-16 rounded overflow-hidden border border-cyan-500/40 mb-1.5">${GROUP2_IMAGES[i]}</div>
+              <div class="font-semibold text-cyan-200 text-xs">${st.group2Label}</div>
+            </td>
+            <td class="p-3 border border-amber-500/30 bg-amber-950/25 text-center align-middle">
+              <span class="inline-block px-3 py-1.5 rounded-lg bg-black/70 border border-amber-400 font-mono font-black text-amber-400 text-base tracking-widest">
+                ${st.boxCode}
+              </span>
+            </td>
+            <td class="p-3 border border-amber-500/30 font-bold text-emerald-300 align-middle">
+              ${answerText}
+            </td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rows;
+      document.getElementById('modal-guide').classList.remove('hidden');
+    }
+
+    function confirmReset() {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function resetGame() {
+      const keepSound = gameState.soundEnabled;
+      gameState = JSON.parse(JSON.stringify(INITIAL_STATE));
+      gameState.soundEnabled = keepSound;
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const victoryOverlay = document.getElementById('victory-overlay');
+      victoryOverlay.classList.add('hidden');
+      victoryOverlay.classList.remove('flex');
+      closeModal('modal-reset');
+      renderAll();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas && !document.getElementById('victory-overlay').classList.contains('hidden')) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
